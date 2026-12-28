@@ -91,7 +91,7 @@ h1 b{font-weight:600;color:var(--sky)}
 footer{max-width:1400px;margin:0 auto;padding:6px 20px 44px;color:var(--soft);font-size:14px}
 footer .wrap{padding-left:250px}
 footer p{margin:0 0 6px}
-@media(max-width:960px){.app{grid-template-columns:minmax(0,1fr)}.tree{position:static;display:flex;flex-wrap:wrap;gap:4px}.tree p{width:100%}.tree a.sub{padding-left:10px}.hero,.two{grid-template-columns:minmax(0,1fr)}footer .wrap{padding-left:0}.status{display:none}}
+@media(max-width:960px){.app{grid-template-columns:minmax(0,1fr)}.tree{position:static;display:flex;flex-wrap:wrap;gap:4px}.tree p{width:100%}.tree a.sub{padding-left:10px}.hero .left{padding:28px}.hero .left svg{display:none}.hero,.two{grid-template-columns:minmax(0,1fr)}footer .wrap{padding-left:0}.status{display:none}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
