@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategy HVAC | Learn the logic behind comfort</title>
+<meta name="claude:search" content="Website for Strategy HVAC, an educational brand that teaches HVAC technicians building automation controls. The whole site is styled like a building automation front end, with a navy top bar, a station tree, a points table of lessons and a working BACnet priority demo where you switch overrides on and off. Similar to a SCADA or BMS dashboard used as a brand site.">
+<meta name="description" content="Short lessons on the building automation side of HVAC: front ends, points, schedules, trend logs and BACnet. From a BMS controls technician. Learn the logic behind comfort.">
+<meta property="og:title" content="Strategy HVAC | Learn the logic behind comfort">
+<meta property="og:description" content="BMS controls lessons for HVAC techs whose training skipped the software side.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.strategyhvac.com/">
+<meta name="theme-color" content="#0a1a66">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/exo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Exo 2";src:url(fonts/exo2-latin.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:Lato;src:url(fonts/lato-400-latin.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Lato;src:url(fonts/lato-700-latin.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#e9eef8,#050a32);--panel:light-dark(#ffffff,#0c1550);--panel2:light-dark(#f4f7fd,#0a1245);--ink:light-dark(#0e1747,#eef2ff);--soft:light-dark(#56608c,#aab6e4);--line:light-dark(#d6ddec,#1d2a72);--navy:#142f93;--chrome:#0a1a66;--sky:#13a2ea;--ok:#22b573;--warn:#f0a020;--alarm:#e5484d;--m1:#ffffff;--m2:#13a2ea}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lato,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:var(--chrome);color:#fff;border-bottom:3px solid var(--sky)}
+.top .in{max-width:1400px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:56px;height:26px}
+.word{font:600 17px/1 "Exo 2",sans-serif;letter-spacing:.06em}
+.crumb{font-size:14px;color:#b8c6ff;flex:1}
+.crumb b{color:#fff;font-weight:700}
+.status{display:flex;gap:16px;font-size:13px;color:#b8c6ff}
+.led{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);margin-right:6px;box-shadow:0 0 8px var(--ok)}
+.app{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px;padding:20px}
+.tree{position:sticky;top:76px;align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.tree p{margin:0 0 8px;font:700 12px Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.tree a{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 10px;border-radius:8px;text-decoration:none}
+.tree a:hover{background:var(--panel2)}
+.tree a::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--sky)}
+.tree a.sub{padding-left:28px;font-size:15px;color:var(--soft)}
+.tree a.sub::before{background:var(--line)}
+main{display:grid;gap:20px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;padding:12px 18px;background:var(--panel2);border-bottom:1px solid var(--line);font:600 14px "Exo 2",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.pb{padding:22px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.hero .left{padding:40px 34px;background:linear-gradient(150deg,var(--navy),#0a1a66 70%);color:#fff;position:relative}
+.hero .left::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 39px,rgba(255,255,255,.05) 39px 40px),repeating-linear-gradient(0deg,transparent 0 39px,rgba(255,255,255,.05) 39px 40px);pointer-events:none}
+.hero .left svg{width:200px;height:auto;margin-bottom:24px}
+h1{font:300 clamp(36px,4.6vw,60px)/1.03 "Exo 2",sans-serif;margin:0 0 16px}
+h1 b{font-weight:600;color:var(--sky)}
+.hero .left p{color:#c9d5ff;max-width:30em;margin:0 0 24px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:1}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;font-weight:700;text-decoration:none}
+.btn.main{background:var(--sky);color:#04123a}
+.btn.alt{border:2px solid rgba(255,255,255,.5);color:#fff}
+.demo{padding:24px 26px}
+.demo h2{font:600 22px/1.2 "Exo 2",sans-serif;margin:0 0 4px}
+.demo .hint{color:var(--soft);font-size:15px;margin:0 0 18px}
+.pv{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:16px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);margin-bottom:16px}
+.pv .val{font:700 34px/1 "Exo 2",sans-serif;min-width:90px}
+.pv .val.on{color:var(--ok)}.pv .val.off{color:var(--alarm)}
+.pv small{display:block;color:var(--soft)}
+.slot{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+.slot.win{border-color:var(--sky);box-shadow:0 0 0 2px rgba(19,162,234,.25)}
+.slot .n{font:700 15px "Exo 2",sans-serif;text-align:center;padding:6px 0;border-radius:6px;background:var(--panel2)}
+.slot .what b{display:block;font-size:15px}
+.slot .what span{font-size:13px;color:var(--soft)}
+.tog{min-height:44px;min-width:92px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:700 14px Lato,sans-serif;cursor:pointer}
+.tog[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#04123a}
+.lesson{width:100%;border-collapse:collapse;font-size:15px}
+.lesson th{text-align:left;font:600 13px "Exo 2",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);padding:10px 14px;border-bottom:1px solid var(--line)}
+.lesson td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.lesson tr:hover td{background:var(--panel2)}
+.pt{font:600 14px "Exo 2",sans-serif;color:var(--sky);white-space:nowrap}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.st.b::before{background:var(--sky)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.pb h2{font:300 clamp(26px,3vw,36px)/1.1 "Exo 2",sans-serif;margin:0 0 12px}
+.pb p{margin:0 0 12px;color:var(--soft)}
+.alarm{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.alarm:last-child{border-bottom:0}
+.sev{font:700 12px "Exo 2",sans-serif;letter-spacing:.08em;padding:4px 8px;border-radius:6px;background:rgba(19,162,234,.15);color:var(--sky);height:fit-content}
+.follow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:26px;background:linear-gradient(120deg,var(--chrome),var(--navy));color:#fff}
+.follow h2{font:300 32px/1.1 "Exo 2",sans-serif;margin:0}
+.follow p{margin:6px 0 0;color:#c9d5ff}
+footer{max-width:1400px;margin:0 auto;padding:6px 20px 44px;color:var(--soft);font-size:14px}
+footer .wrap{padding-left:250px}
+footer p{margin:0 0 6px}
+@media(max-width:960px){.app{grid-template-columns:minmax(0,1fr)}.tree{position:static;display:flex;flex-wrap:wrap;gap:4px}.tree p{width:100%}.tree a.sub{padding-left:10px}.hero,.two{grid-template-columns:minmax(0,1fr)}footer .wrap{padding-left:0}.status{display:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<mask id="wl" maskUnits="userSpaceOnUse" x="600" y="700" width="800" height="360"><rect x="600" y="700" width="800" height="360" fill="#fff"/><path d="M639 784h24v38l-12 9-12-9z" fill="#000"/></mask>
+<mask id="wr" maskUnits="userSpaceOnUse" x="600" y="700" width="800" height="360"><rect x="600" y="700" width="800" height="360" fill="#fff"/><path d="M1336 860h24v-38l-12-9-12 9z" fill="#000"/></mask>
+<symbol id="mark" viewBox="612 700 776 352">
+<g fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+<path style="stroke:var(--m1)" d="M901 722H651v50M651 851v44a74 74 0 0 0 74 74h282a123 123 0 0 0 123-117"/>
+<path style="stroke:var(--m2)" d="M881 852a123 130 0 0 1 123-130h344v74M1348 878v17a74 74 0 0 1-74 74h-176"/>
+<g style="stroke:var(--m1)"><path d="M996 781v124M934 843h124M952 799l88 88M1040 799l-88 88"/><path d="M735 1006v29M794 1006v29M853 1006v29M911 1006v29M970 1006v29M1029 1006v29M1087 1006v29M1146 1006v29M1205 1006v29M1264 1006v29"/></g>
+</g>
+<circle cx="996" cy="843" r="12" style="fill:var(--m1)"/>
+<circle cx="651" cy="823" r="28" style="fill:var(--m1)" mask="url(#wl)"/>
+<circle cx="1348" cy="823" r="28" style="fill:var(--m2)" mask="url(#wr)"/>
+</symbol>
+</defs>
+</svg>
+
+<div class="top"><div class="in">
+ <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg><span class="word">STRATEGY HVAC</span></a>
+ <span class="crumb">Station / <b>Strategy HVAC</b> / Home</span>
+ <span class="status"><span><span class="led"></span>Online</span><span>Lessons: 12</span><span>Alarms: 0</span></span>
+</div></div>
+<div class="app" id="top">
+ <nav class="tree" aria-label="Site">
+  <p>Station tree</p>
+  <a href="#top">Home</a>
+  <a href="#demo" class="sub">Priority demo</a>
+  <a href="#learn">Lessons</a>
+  <a href="#about">About</a>
+  <a href="#rules">Community rules</a>
+  <a href="#follow">Follow</a>
+ </nav>
+ <main>
+  <div class="panel hero">
+   <div class="left">
+    <svg aria-hidden="true" viewBox="612 700 776 352"><use href="#mark"/></svg>
+    <h1>Learn the <b>logic</b> behind comfort.</h1>
+    <p>Short lessons on the building automation side of HVAC, from a BMS controls technician. For techs who know the equipment but never got the software that runs it.</p>
+    <div class="chips"><span class="chip"><span class="led"></span>BMS Controls Technician</span><span class="chip">Under 60 seconds a lesson</span><span class="chip">Lab demos only</span></div>
+    <div class="btns"><a class="btn main" href="https://www.youtube.com/@strategyhvac">Watch the lessons</a><a class="btn alt" href="#learn">See all 12</a></div>
+   </div>
+   <div class="demo" id="demo">
+    <h2>Try it: why your override won't stick</h2>
+    <p class="hint">A BACnet point takes the command with the lowest priority number. Turn these on and off to see who wins the AHU-1 supply fan.</p>
+    <div class="pv" aria-live="polite"><span class="val on" id="pv">ON</span><span><b>AHU-1 supply fan</b><small id="why">Set by priority 16, the schedule</small></span></div>
+    <div id="slots"></div>
+    <p class="hint" style="margin:10px 0 0">Simplified for teaching. Real sites vary, and a life safety command should never be overridden.</p>
+   </div>
+  </div>
+
+  <div class="panel" id="learn">
+   <div class="ph"><span>Lessons · points list</span><span>12 points · 0 alarms</span></div>
+   <div class="pb" style="padding:6px 8px 10px">
+    <table class="lesson stack"><thead><tr><th>Point</th><th>Lesson</th><th>What you'll get</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table>
+   </div>
+  </div>
+
+  <div class="two">
+   <div class="panel" id="about"><div class="ph"><span>About</span><span>Operator</span></div><div class="pb">
+    <h2>Made by a BMS controls technician</h2>
+    <p>I work on building automation every day: front ends, field controllers and BACnet networks. My trade school only brushed past controls, and most techs I meet say the same.</p>
+    <p>Every lesson is built on a lab setup with made-up data, never a customer's site. Training only: always follow site procedures and lockout/tagout, and leave licensed work to licensed people.</p>
+   </div></div>
+   <div class="panel" id="rules"><div class="ph"><span>Community rules</span><span>4 active</span></div><div class="pb" id="rulelist"></div></div>
+  </div>
+
+  <div class="panel follow" id="follow">
+   <div><h2>Follow Strategy HVAC</h2><p>New lessons every week on YouTube, Instagram and LinkedIn.</p></div>
+   <div class="btns" id="links"></div>
+  </div>
+ </main>
+</div>
+<footer>
+ <div class="wrap">
+  <p><b>Contact:</b> david@strategyhvac.com</p>
+  <p>Views are my own and don't represent my employer. Not affiliated with or endorsed by any manufacturer.</p>
+  <p>Training only. Always follow site procedures and lockout/tagout. This site uses no cookies, analytics or forms.</p>
+  <p>© <span id="yr">2027</span> Strategy HVAC</p>
+ </div>
+</footer>
+
+<script>
+{
+ const weeks=[['What a BMS actually is','The 3 layers of every system'],['Points 101','AI, AO, BI and BO on a real AHU'],['Reading an AHU graphic','What every number means'],['Setpoint vs actual vs command','Why "at setpoint" isn\u2019t enough'],['Why your override won\u2019t stick','BACnet priority, like the demo above'],['Schedules and occupancy','Why it shut off at 6 PM'],['Alarms that latch','Clearing isn\u2019t fixing'],['Trend logs','Spotting a hunting valve'],['BACnet in 60 seconds','Devices, objects, MS/TP and IP'],['One broken trunk','Half the network down'],['When the sensor lies','Check it against your meter'],['Learning controls from zero','Where to start for free']];
+ const rules=[['RULE 1','Be respectful. Disagree with the idea, not the person.'],['RULE 2','No spam, selling or self-promotion.'],['RULE 3','Don\u2019t post personal info or real site details, like building names, addresses, IP addresses or passwords.'],['RULE 4','Questions are welcome and may become videos, but I can\u2019t troubleshoot your specific site.']];
+ const links=[['YouTube','https://www.youtube.com/@strategyhvac','main'],['Instagram','https://www.instagram.com/strategyhvac/','alt'],['LinkedIn','https://www.linkedin.com/','alt']];
+ const slots=[{p:2,name:'Automatic life safety',d:'Fire alarm shuts the fan down',v:'OFF',on:false},{p:8,name:'Manual operator',d:'You force the fan on from the front end',v:'ON',on:false},{p:12,name:'Program logic',d:'Unoccupied: logic turns the fan off',v:'OFF',on:false},{p:16,name:'Schedule',d:'Occupied schedule runs the fan',v:'ON',on:true}];
+ const $=id=>document.getElementById(id);
+ $('rows').innerHTML=weeks.map((w,i)=>`<tr><td class="pt">WK${String(i+1).padStart(2,'0')}</td><td><b>${w[0]}</b></td><td>${w[1]}</td><td><span class="st ${i>3?'b':''}">${i>3?'Building on it':'Basics'}</span></td></tr>`).join('');
+ $('rulelist').innerHTML=rules.map(r=>`<div class="alarm"><span class="sev">${r[0]}</span><span>${r[1]}</span></div>`).join('')+'<p style="margin-top:12px;font-size:14px">Comments that break these rules get hidden or removed, and repeat offenders get blocked.</p>';
+ $('links').innerHTML=links.map(l=>`<a class="btn ${l[2]}" href="${l[1]}">${l[0]}</a>`).join('');
+ function draw(){
+  const act=slots.filter(s=>s.on).sort((a,b)=>a.p-b.p)[0];
+  const pv=$('pv');
+  if(act){pv.textContent=act.v;pv.className='val '+(act.v==='ON'?'on':'off');$('why').textContent=`Set by priority ${act.p}, ${act.name.toLowerCase()}`}
+  else{pv.textContent='OFF';pv.className='val off';$('why').textContent='Nothing commanding it, so it falls back to the relinquish default (off)'}
+  $('slots').innerHTML=slots.map((s,i)=>`<div class="slot ${act&&act===s?'win':''}"><span class="n">P${s.p}</span><span class="what"><b>${s.name} → ${s.v}</b><span>${s.d}</span></span><button class="tog" type="button" data-i="${i}" aria-pressed="${s.on}">${s.on?'Active':'Released'}</button></div>`).join('');
+ }
+ $('slots').addEventListener('click',e=>{const b=e.target.closest('.tog');if(!b)return;const s=slots[+b.dataset.i];s.on=!s.on;draw();document.querySelector(`.tog[data-i="${b.dataset.i}"]`)?.focus()});
+ draw();
+ $('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
