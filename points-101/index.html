@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Points 101: AI, AO, BI and BO | Strategy HVAC</title>
+<meta name="description" content="Sort 8 air handler points into AI, AO, BI and BO. A two-minute interactive lesson for HVAC techs.">
+<meta property="og:title" content="Points 101: AI, AO, BI and BO | Strategy HVAC">
+<meta property="og:description" content="Can you sort 8 air handler points?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.strategyhvac.com/points-101/">
+<meta name="theme-color" content="#25292c">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/exo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../lesson.css">
+<style>
+.card{align-items:start}
+.ahu{display:block;width:100%;height:auto;background:light-dark(#d5d8d6,#1b1e20);border:1px solid var(--line);border-radius:6px}
+.ahu .duct{fill:light-dark(#f4f5f3,#33383b);stroke:var(--soft);stroke-width:2}
+.ahu .part{fill:none;stroke:var(--soft);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.ahu .ring{fill:none;stroke:var(--link);stroke-width:5}
+.point{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px;margin:10px 0}
+.point h2{font:600 19px/1.25 "Exo 2",sans-serif;margin:0;outline:0}
+.point code{font:700 15px ui-monospace,Consolas,monospace;color:var(--link)}
+.point span{width:100%;font-size:13px;color:var(--soft)}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.picks button{min-height:54px;padding:4px 8px;border-radius:8px;border:2px solid var(--soft);background:var(--panel2);color:var(--ink);font:400 13px/1.25 Lato,sans-serif;cursor:pointer}
+.picks b{display:block;font:700 18px/1.2 "Exo 2",sans-serif}
+.picks .yes{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}.picks .yes b{color:var(--ok)}
+.picks .no{border-color:var(--alarm);border-style:dashed}.picks .no b{color:var(--alarm)}
+.picks [aria-disabled=true]{cursor:default}
+.say{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:14px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.say b{display:block;font:600 18px/1.25 "Exo 2",sans-serif}.say .good{color:var(--ok)}.say .bad{color:var(--alarm)}
+.say p{font-size:15px}
+.say button{align-self:flex-start;min-height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--amber);color:#1f2326;font:700 15px Lato,sans-serif;cursor:pointer}
+[hidden]{display:none!important}
+@media(max-width:700px){.point{margin:7px 0}.point h2{font-size:17px}.point code{font-size:14px}.picks{gap:6px}.picks button{min-height:48px}.say{margin-top:8px;padding:8px 12px;min-height:132px;gap:6px}.say p{font-size:14px;line-height:1.3}.say b{font-size:16px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<mask id="wl" maskUnits="userSpaceOnUse" x="600" y="700" width="800" height="360"><rect x="600" y="700" width="800" height="360" fill="#fff"/><path d="M639 784h24v38l-12 9-12-9z" fill="#000"/></mask>
+<mask id="wr" maskUnits="userSpaceOnUse" x="600" y="700" width="800" height="360"><rect x="600" y="700" width="800" height="360" fill="#fff"/><path d="M1336 860h24v-38l-12-9-12 9z" fill="#000"/></mask>
+<symbol id="mark" viewBox="612 700 776 352">
+<g fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+<path style="stroke:var(--m1)" d="M901 722H651v50M651 851v44a74 74 0 0 0 74 74h282a123 123 0 0 0 123-117"/>
+<path style="stroke:var(--m2)" d="M881 852a123 130 0 0 1 123-130h344v74M1348 878v17a74 74 0 0 1-74 74h-176"/>
+<g style="stroke:var(--m1)"><path d="M996 781v124M934 843h124M952 799l88 88M1040 799l-88 88"/><path d="M735 1006v29M794 1006v29M853 1006v29M911 1006v29M970 1006v29M1029 1006v29M1087 1006v29M1146 1006v29M1205 1006v29M1264 1006v29"/></g>
+</g>
+<circle cx="996" cy="843" r="12" style="fill:var(--m1)"/>
+<circle cx="651" cy="823" r="28" style="fill:var(--m1)" mask="url(#wl)"/>
+<circle cx="1348" cy="823" r="28" style="fill:var(--m2)" mask="url(#wr)"/>
+</symbol>
+</defs>
+</svg>
+<div class="top"><div class="in"><a href="../"><svg aria-hidden="true"><use href="#mark"/></svg><span class="word">STRATEGY HVAC</span></a><a class="all" href="../#learn">All lessons</a></div></div>
+<main>
+ <div class="card">
+  <header><h1>Points 101</h1><p class="hint"><b>Input:</b> the controller reads it. <b>Output:</b> the controller commands it. <b>Analog:</b> a range. <b>Binary:</b> two states.</p></header>
+  <div>
+   <svg class="ahu" viewBox="0 0 560 116" role="img" aria-label="Air handler, from left to right: outside air damper, filter, electric heat, low-limit switch, cooling coil, supply fan, supply air sensor and duct static sensor">
+    <rect class="duct" x="8" y="14" width="544" height="88"/>
+    <g class="part"><path d="M50 18v80M40 34l20 14M40 52l20 14M40 70l20 14"/><path d="M108 18l12 13-12 13 12 14-12 13 12 13-12 13"/><path d="M168 24h16l-16 14h16l-16 14h16l-16 14h16l-16 14h16"/><path d="M228 24v60a7 7 0 0 0 14 0V36a7 7 0 0 1 14 0v56"/><path d="M296 18v80M308 18v80M320 18v80"/><circle cx="388" cy="58" r="28"/><path d="M388 58l-9-20M388 58l22-3M388 58l-13 18"/><path d="M468 14v43"/><circle cx="468" cy="62" r="5"/><path d="M518 14v30M510 44h16"/></g>
+    <circle class="ring" cy="58" r="36"/>
+   </svg>
+   <div class="point"><span id="n"></span><h2 id="name" tabindex="-1"></h2><code id="val"></code></div>
+   <div class="picks" role="group" aria-labelledby="name">
+    <button type="button" data-t="AI"><b>AI</b>Analog input</button><button type="button" data-t="AO"><b>AO</b>Analog output</button>
+    <button type="button" data-t="BI"><b>BI</b>Binary input</button><button type="button" data-t="BO"><b>BO</b>Binary output</button>
+   </div>
+  </div>
+  <div class="say"><div id="say" aria-live="polite"></div><button type="button" id="go" hidden></button></div>
+  <p class="note">Some sites say DI and DO instead of BI and BO. Simplified for teaching: real units vary.</p>
+ </div>
+ <div class="next"><a href="../what-is-a-bms/">Lesson 1</a><a href="https://www.youtube.com/@strategyhvac">Watch on YouTube</a></div>
+ <footer>Training only. Always follow site procedures and lockout/tagout. Made-up data, not a real site.</footer>
+</main>
+<script>
+{
+ // x is where the point sits on the drawing
+ const pts=[
+  {n:'Supply air temperature',v:'55.2 °F',t:'AI',x:468,d:'The sensor sends a reading that can land anywhere in a range.'},
+  {n:'Supply fan start/stop',v:'Start',t:'BO',x:388,d:'The controller tells the fan to start or stop. Two choices, nothing between.'},
+  {n:'Cooling valve command',v:'45 %',t:'AO',x:308,d:'The controller can send the valve anywhere from 0 to 100 %.'},
+  {n:'Supply fan status',v:'Running',t:'BI',x:388,d:'A current switch reports back: running or not. The start command only asks. Status is the proof.'},
+  {n:'Duct static pressure',v:'1.50 in. w.c.',t:'AI',x:518,d:'The transmitter reads pressure across a range.'},
+  {n:'Low-limit trip (freezestat)',v:'Normal',t:'BI',x:242,d:'It reports normal or tripped. It is a safety, and is often hardwired to stop the fan too.'},
+  {n:'Outside air damper command',v:'20 %',t:'AO',x:50,d:'The controller sets the damper anywhere from closed to open.'},
+  {n:'Electric heat stage 1',v:'Off',t:'BO',x:176,d:'The controller turns this stage on or off.'}];
+ const $=id=>document.getElementById(id),picks=[...document.querySelectorAll('.picks button')],ring=document.querySelector('.ring');
+ let i,score,missed,done;
+ const say=(head,cls,text)=>{$('say').replaceChildren(Object.assign(document.createElement('b'),{textContent:head,className:cls}),Object.assign(document.createElement('p'),{textContent:text}))};
+ const show=()=>{
+  const p=pts[i];missed=done=false;
+  $('n').textContent=`Point ${i+1} of ${pts.length}`;$('name').textContent=p.n;$('val').textContent=p.v;ring.setAttribute('cx',p.x);
+  picks.forEach(b=>{b.className='';b.removeAttribute('aria-disabled')});
+  $('go').hidden=true;say('What kind of point is this?','','Ask two questions. Does the controller read it or command it? Is it a range or two states?');
+ };
+ const start=()=>{i=score=0;show()};
+ picks.forEach(b=>b.addEventListener('click',()=>{
+  if(done)return;
+  const p=pts[i],g=b.dataset.t;
+  if(g===p.t){
+   done=true;if(!missed)score++;
+   b.className='yes';picks.forEach(x=>x.setAttribute('aria-disabled','true'));
+   say(`Correct: ${p.t}`,'good',p.d);
+   $('go').textContent=i<pts.length-1?'Next point':'See my score';$('go').hidden=false;$('go').focus({preventScroll:true});
+  }else{
+   missed=true;b.className='no';
+   const io=g[1]!==p.t[1]?(p.t[1]==='I'?'The controller reads this one, so it is an input.':'The controller commands this one, so it is an output.'):'',
+    ab=g[0]!==p.t[0]?(p.t[0]==='A'?'It covers a range, so it is analog.':'It has only two states, so it is binary.'):'';
+   say(`Not ${g}`,'bad',[io,ab].filter(Boolean).join(' ')+' Try again.');
+  }
+ }));
+ $('go').addEventListener('click',()=>{
+  if(i<pts.length-1){i++;show();$('name').focus({preventScroll:true})}
+  else if(i===pts.length-1){
+   i++;say(`You got ${score} of ${pts.length} on the first try`,score>5?'good':'','The supply fan had two points: a BO to start it and a BI to prove it. If they disagree, start there.');
+   $('go').textContent='Start over';
+  }else{start();$('name').focus({preventScroll:true})}
+ });
+ start();
+}
+</script>
+</body>
+</html>
