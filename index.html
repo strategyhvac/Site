@@ -4,95 +4,104 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Strategy HVAC | Learn the logic behind comfort</title>
-<meta name="claude:search" content="Website for Strategy HVAC, an educational brand that teaches HVAC technicians building automation controls. The whole site is styled like a building automation front end, with a navy top bar, a station tree, a points table of lessons and a working BACnet priority demo where you switch overrides on and off. Similar to a SCADA or BMS dashboard used as a brand site.">
+<meta name="claude:search" content="Website for Strategy HVAC, an educational brand that teaches HVAC technicians building automation controls. The whole site is styled like a building automation front end, with a charcoal top bar, a station tree, a points table of lessons and a working BACnet priority demo where you switch overrides on and off. Similar to a SCADA or BMS dashboard used as a brand site.">
 <meta name="description" content="Short lessons on the building automation side of HVAC: front ends, points, schedules, trend logs and BACnet. From a BMS controls technician. Learn the logic behind comfort.">
 <meta property="og:title" content="Strategy HVAC | Learn the logic behind comfort">
 <meta property="og:description" content="BMS controls lessons for HVAC techs whose training skipped the software side.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.strategyhvac.com/">
-<meta name="theme-color" content="#0a1a66">
+<meta name="theme-color" content="#25292c">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/exo2-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Exo 2";src:url(fonts/exo2-latin.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
 @font-face{font-family:Lato;src:url(fonts/lato-400-latin.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:Lato;src:url(fonts/lato-700-latin.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#e9eef8,#050a32);--panel:light-dark(#ffffff,#0c1550);--panel2:light-dark(#f4f7fd,#0a1245);--ink:light-dark(#0e1747,#eef2ff);--soft:light-dark(#56608c,#aab6e4);--line:light-dark(#d6ddec,#1d2a72);--navy:#142f93;--chrome:#0a1a66;--sky:#13a2ea;--ok:#22b573;--warn:#f0a020;--alarm:#e5484d;--m1:#ffffff;--m2:#13a2ea}
+:root{color-scheme:light dark;--bg:light-dark(#dfe1df,#17191b);--panel:light-dark(#ffffff,#232628);--panel2:light-dark(#f0f1ef,#2c3033);--ink:light-dark(#1f2326,#f1f2f2);--soft:light-dark(#555b60,#b6bbbf);--line:light-dark(#c5c8c5,#42474b);--chrome:#25292c;--chrome2:#34393d;--amber:#f5a623;--sky:#13a2ea;--link:light-dark(#0b659f,#5cc0f3);--ok:light-dark(#187344,#45cf8d);--over:light-dark(#8a2a9b,#dd8cec);--alarm:light-dark(#c22a30,#ff8084);--m1:#ffffff;--m2:#13a2ea}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lato,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-.top{position:sticky;top:0;z-index:5;background:var(--chrome);color:#fff;border-bottom:3px solid var(--sky)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--focus,var(--link));outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:var(--chrome);color:#fff;border-bottom:3px solid var(--amber);--focus:#fff}
 .top .in{max-width:1400px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .brand svg{width:56px;height:26px}
 .word{font:600 17px/1 "Exo 2",sans-serif;letter-spacing:.06em}
-.crumb{font-size:14px;color:#b8c6ff;flex:1}
+.loc{background:var(--chrome2)}.crumb{display:block;max-width:1400px;margin:0 auto;padding:6px 20px;font-size:14px;color:#d3d7d9}
 .crumb b{color:#fff;font-weight:700}
-.status{display:flex;gap:16px;font-size:13px;color:#b8c6ff}
-.led{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);margin-right:6px;box-shadow:0 0 8px var(--ok)}
+.status{display:flex;gap:16px;font-size:13px;color:#d3d7d9;margin-left:auto}
+.led{display:inline-block;width:9px;height:9px;border-radius:50%;background:#45cf8d;margin-right:6px}
 .app{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px;padding:20px}
-.tree{position:sticky;top:76px;align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.tree{position:sticky;top:104px;align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px}
 .tree p{margin:0 0 8px;font:700 12px Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
 .tree a{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 10px;border-radius:8px;text-decoration:none}
 .tree a:hover{background:var(--panel2)}
-.tree a::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--sky)}
+.tree a::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--amber);border:1px solid #9a6200}
 .tree a.sub{padding-left:28px;font-size:15px;color:var(--soft)}
-.tree a.sub::before{background:var(--line)}
+.tree a.sub::before{background:var(--line);border-color:var(--soft)}
 main{display:grid;gap:20px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;scroll-margin-top:104px}
 .ph{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;padding:12px 18px;background:var(--panel2);border-bottom:1px solid var(--line);font:600 14px "Exo 2",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 .pb{padding:22px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
-.hero .left{padding:40px 34px;background:linear-gradient(150deg,var(--navy),#0a1a66 70%);color:#fff;position:relative}
+.hero .left{padding:40px 34px;background:var(--chrome);--focus:#fff;color:#fff;position:relative}
 .hero .left::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 39px,rgba(255,255,255,.05) 39px 40px),repeating-linear-gradient(0deg,transparent 0 39px,rgba(255,255,255,.05) 39px 40px);pointer-events:none}
 .hero .left svg{width:200px;height:auto;margin-bottom:24px}
 h1{font:300 clamp(36px,4.6vw,60px)/1.03 "Exo 2",sans-serif;margin:0 0 16px}
-h1 b{font-weight:600;color:var(--sky)}
-.hero .left p{color:#c9d5ff;max-width:30em;margin:0 0 24px;font-size:17px}
+h1 b{font-weight:600;color:var(--amber)}
+.hero .left p{color:#d3d7d9;max-width:30em;margin:0 0 24px;font-size:17px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
 .btns{display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:1}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;font-weight:700;text-decoration:none}
-.btn.main{background:var(--sky);color:#04123a}
+.btn.main{background:var(--amber);color:#1f2326}
 .btn.alt{border:2px solid rgba(255,255,255,.5);color:#fff}
-.demo{padding:24px 26px}
+.demo{padding:24px 26px;scroll-margin-top:104px}
 .demo h2{font:600 22px/1.2 "Exo 2",sans-serif;margin:0 0 4px}
 .demo .hint{color:var(--soft);font-size:15px;margin:0 0 18px}
 .pv{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:16px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);margin-bottom:16px}
 .pv .val{font:700 34px/1 "Exo 2",sans-serif;min-width:90px}
-.pv .val.on{color:var(--ok)}.pv .val.off{color:var(--alarm)}
+.val.ok{color:var(--ok)}.val.off{color:var(--soft)}.val.over{color:var(--over)}.val.alarm{color:var(--alarm)}
+.pv code{font:700 14px ui-monospace,Consolas,monospace;color:var(--soft)}
+.ahu{display:block;width:100%;height:auto;background:light-dark(#d5d8d6,#1b1e20);border:1px solid var(--line);border-radius:6px;margin-bottom:12px}
+.ahu text{font:700 13px Lato,sans-serif;fill:var(--ink)}.ahu .v{font-size:14px;text-anchor:middle}
+.ahu .duct{fill:light-dark(#f4f5f3,#33383b);stroke:var(--soft);stroke-width:2}.ahu .box{fill:var(--panel);stroke:var(--soft)}
+.ahu .part{fill:none;stroke:var(--soft);stroke-width:3}.ahu .coil{fill:none;stroke:var(--link);stroke-width:4}
+.ahu .blade{fill:var(--tone)}.ahu .ring{fill:none;stroke:var(--tone);stroke-width:4}
+.ahu .spin{transform-box:fill-box;transform-origin:center}.ahu.run .spin{animation:sp 1.6s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.ahu.run .spin{animation:none}}
 .pv small{display:block;color:var(--soft)}
 .slot{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
-.slot.win{border-color:var(--sky);box-shadow:0 0 0 2px rgba(19,162,234,.25)}
+.slot.win{border-color:var(--tone);box-shadow:inset 5px 0 0 var(--tone)}
 .slot .n{font:700 15px "Exo 2",sans-serif;text-align:center;padding:6px 0;border-radius:6px;background:var(--panel2)}
 .slot .what b{display:block;font-size:15px}
 .slot .what span{font-size:13px;color:var(--soft)}
 .tog{min-height:44px;min-width:92px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:700 14px Lato,sans-serif;cursor:pointer}
-.tog[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#04123a}
+.tog[aria-pressed=true]{background:var(--amber);border-color:#9a6200;color:#1f2326}
 .lesson{width:100%;border-collapse:collapse;font-size:15px}
 .lesson th{text-align:left;font:600 13px "Exo 2",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);padding:10px 14px;border-bottom:1px solid var(--line)}
 .lesson td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 .lesson tr:hover td{background:var(--panel2)}
-.pt{font:600 14px "Exo 2",sans-serif;color:var(--sky);white-space:nowrap}
+.pt{font:600 14px "Exo 2",sans-serif;color:var(--link);white-space:nowrap}
 .st{display:inline-flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap}
 .st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
-.st.b::before{background:var(--sky)}
+.st.b::before{background:var(--amber)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 .pb h2{font:300 clamp(26px,3vw,36px)/1.1 "Exo 2",sans-serif;margin:0 0 12px}
 .pb p{margin:0 0 12px;color:var(--soft)}
 .alarm{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .alarm:last-child{border-bottom:0}
-.sev{font:700 12px "Exo 2",sans-serif;letter-spacing:.08em;padding:4px 8px;border-radius:6px;background:rgba(19,162,234,.15);color:var(--sky);height:fit-content}
-.follow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:26px;background:linear-gradient(120deg,var(--chrome),var(--navy));color:#fff}
+.sev{font:700 12px "Exo 2",sans-serif;letter-spacing:.08em;padding:4px 8px;border-radius:6px;background:var(--chrome);color:#fff;height:fit-content}
+.follow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:26px;background:var(--chrome);border-top:4px solid var(--amber);color:#fff;--focus:#fff}
 .follow h2{font:300 32px/1.1 "Exo 2",sans-serif;margin:0}
-.follow p{margin:6px 0 0;color:#c9d5ff}
+.follow p{margin:6px 0 0;color:#d3d7d9}
 footer{max-width:1400px;margin:0 auto;padding:6px 20px 44px;color:var(--soft);font-size:14px}
 footer .wrap{padding-left:250px}
 footer p{margin:0 0 6px}
 @media(max-width:960px){.app{grid-template-columns:minmax(0,1fr)}.tree{position:static;display:flex;flex-wrap:wrap;gap:4px}.tree p{width:100%}.tree a.sub{padding-left:10px}.hero .left{padding:28px}.hero .left svg{display:none}.hero,.two{grid-template-columns:minmax(0,1fr)}footer .wrap{padding-left:0}.status{display:none}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+@media(min-width:961px){.hero .left{display:flex;flex-direction:column;justify-content:center}}
+@media(max-width:600px){.demo{padding:22px 16px}.ahu text{font-size:20px}.ahu .v{font-size:17px}.ahu .opt{display:none}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -116,9 +125,8 @@ footer p{margin:0 0 6px}
 
 <div class="top"><div class="in">
  <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg><span class="word">STRATEGY HVAC</span></a>
- <span class="crumb">Station / <b>Strategy HVAC</b> / Home</span>
  <span class="status"><span><span class="led"></span>Online</span><span>Lessons: 12</span><span>Alarms: 0</span></span>
-</div></div>
+</div><div class="loc"><span class="crumb">Station / <b>Strategy HVAC</b> / Home</span></div></div>
 <div class="app" id="top">
  <nav class="tree" aria-label="Site">
   <p>Station tree</p>
@@ -141,7 +149,16 @@ footer p{margin:0 0 6px}
    <div class="demo" id="demo">
     <h2>Try it: why your override won't stick</h2>
     <p class="hint">A BACnet point takes the command with the lowest priority number. Turn these on and off to see who wins the AHU-1 supply fan.</p>
-    <div class="pv" aria-live="polite"><span class="val on" id="pv">ON</span><span><b>AHU-1 supply fan</b><small id="why">Set by priority 16, the schedule</small></span></div>
+    <svg class="ahu" id="ahu" viewBox="0 0 560 190" role="img" aria-label="AHU-1 graphic">
+     <rect class="duct" x="10" y="50" width="540" height="90"/>
+     <g class="part"><path d="M62 54v82M52 72l20 14M52 92l20 14M52 112l20 14"/><path d="M150 54l14 14-14 14 14 14-14 14 14 14-14 12"/></g>
+     <path class="coil" d="M262 56v78M274 56v78M286 56v78"/>
+     <circle class="ring" cx="395" cy="95" r="34"/><g class="spin"><circle cx="395" cy="95" r="28" fill="none"/><path class="blade" d="M395 95c-12-10-10-24 0-28 6 8 6 18 0 28zM395 95c14-6 26 2 25 13-10 2-19-3-25-13zM395 95c-2 15-14 21-23 15 3-10 11-15 23-15z"/></g>
+     <g text-anchor="middle"><text x="62" y="20">OA damper</text><text class="opt" x="157" y="20">Filter</text><text x="274" y="20">Cooling valve</text><text x="395" y="20">Supply fan</text><text x="500" y="20">Duct static</text></g>
+     <g><rect class="box" x="27" y="150" width="70" height="28"/><rect class="box" x="239" y="150" width="70" height="28"/><rect class="box" x="360" y="150" width="70" height="28"/><rect class="box" x="452" y="150" width="96" height="28"/>
+     <text class="v" x="62" y="169" id="gd"></text><text class="v" x="274" y="169" id="gv"></text><text class="v" x="395" y="169" id="gf"></text><text class="v" x="500" y="169" id="gs"></text></g>
+    </svg>
+    <div class="pv" aria-live="polite"><span class="val on" id="pv">ON</span><span><b>AHU-1 supply fan</b><small id="why">Set by priority 16, the schedule</small><code id="stat"></code></span></div>
     <div id="slots"></div>
     <p class="hint" style="margin:10px 0 0">Simplified for teaching. Real sites vary, and a life safety command should never be overridden.</p>
    </div>
@@ -191,8 +208,13 @@ footer p{margin:0 0 6px}
  function draw(){
   const act=slots.filter(s=>s.on).sort((a,b)=>a.p-b.p)[0];
   const pv=$('pv');
-  if(act){pv.textContent=act.v;pv.className='val '+(act.v==='ON'?'on':'off');$('why').textContent=`Set by priority ${act.p}, ${act.name.toLowerCase()}`}
-  else{pv.textContent='OFF';pv.className='val off';$('why').textContent='Nothing commanding it, so it falls back to the relinquish default (off)'}
+  if(act){pv.textContent=act.v;$('why').textContent=`Set by priority ${act.p}, ${act.name.toLowerCase()}`}
+  else{pv.textContent='OFF';$('why').textContent='Nothing commanding it, so it falls back to the relinquish default (off)'}
+  const run=!!act&&act.v==='ON',tone=!act?'off':act.p===2?'alarm':act.p===8?'over':run?'ok':'off';
+  pv.className='val '+tone;$('demo').style.setProperty('--tone',`var(--${tone==='off'?'soft':tone})`);
+  $('stat').textContent=(run?'ON':'OFF')+(tone==='over'?' {overridden}':' {ok}')+' @ '+(act?act.p:'def');
+  $('ahu').setAttribute('class','ahu'+(run?' run':''));$('ahu').setAttribute('aria-label',`AHU-1 graphic, supply fan ${run?'on':'off'}`);
+  $('gd').textContent=run?'20 %':'0 %';$('gv').textContent=run?'45 %':'0 %';$('gf').textContent=run?'ON':'OFF';$('gs').textContent=run?'1.50 in. w.c.':'0.00 in. w.c.';
   $('slots').innerHTML=slots.map((s,i)=>`<div class="slot ${act&&act===s?'win':''}"><span class="n">P${s.p}</span><span class="what"><b>${s.name} → ${s.v}</b><span>${s.d}</span></span><button class="tog" type="button" data-i="${i}" aria-pressed="${s.on}">${s.on?'Active':'Released'}</button></div>`).join('');
  }
  $('slots').addEventListener('click',e=>{const b=e.target.closest('.tog');if(!b)return;const s=slots[+b.dataset.i];s.on=!s.on;draw();document.querySelector(`.tog[data-i="${b.dataset.i}"]`)?.focus()});
