@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a BMS actually is | Strategy HVAC</title>
+<meta name="description" content="The 3 layers of every building management system. Break one and see what happens to the room. A one-minute interactive lesson for HVAC techs.">
+<meta property="og:title" content="What a BMS actually is | Strategy HVAC">
+<meta property="og:description" content="Break one of the 3 layers and see what happens to the room.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.strategyhvac.com/what-is-a-bms/">
+<meta name="theme-color" content="#25292c">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/exo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Exo 2";src:url(../fonts/exo2-latin.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:Lato;src:url(../fonts/lato-400-latin.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Lato;src:url(../fonts/lato-700-latin.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#dfe1df,#17191b);--panel:light-dark(#ffffff,#232628);--panel2:light-dark(#f0f1ef,#2c3033);--ink:light-dark(#1f2326,#f1f2f2);--soft:light-dark(#555b60,#b6bbbf);--line:light-dark(#c5c8c5,#42474b);--chrome:#25292c;--chrome2:#34393d;--amber:#f5a623;--sky:#13a2ea;--link:light-dark(#0b659f,#5cc0f3);--ok:light-dark(#187344,#45cf8d);--over:light-dark(#8a2a9b,#dd8cec);--alarm:light-dark(#c22a30,#ff8084);--m1:#ffffff;--m2:#13a2ea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Lato,system-ui,sans-serif}
+a:focus-visible,button:focus-visible{outline:3px solid var(--focus,var(--link));outline-offset:2px}
+.top{background:var(--chrome);color:#fff;border-bottom:3px solid var(--amber);--focus:#fff}
+.in{max-width:1000px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top a{color:#fff;display:flex;align-items:center;gap:10px;min-height:48px;text-decoration:none}
+.top svg{width:50px;height:23px}.word{font:600 16px/1 "Exo 2",sans-serif;letter-spacing:.06em}.all{font-size:14px}
+main{max-width:1000px;margin:20px auto;padding:0 20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:24px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:0 24px;align-items:center}
+header{grid-column:1/-1;margin-bottom:18px}
+h1{font:600 30px/1.15 "Exo 2",sans-serif;margin:0 0 4px}
+p{margin:0}.hint,.note{color:var(--soft)}
+.layer{display:grid;grid-template-columns:34px minmax(0,1fr) 76px;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-left:5px solid var(--tone);border-radius:8px;--tone:var(--ok)}
+.layer.broken{--tone:var(--alarm);border-color:var(--tone)}.layer.hit{--tone:var(--soft);border-style:dashed;border-left-style:solid}
+.layer>svg{width:34px;height:34px;fill:none;stroke:var(--tone);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.layer h2{font:600 16px/1.2 "Exo 2",sans-serif;margin:0}
+.layer p{font-size:13px;line-height:1.3;color:var(--soft)}
+.layer code{display:block;font:700 13px/1.35 ui-monospace,Consolas,monospace;color:var(--tone)}
+.layer button{min-height:44px;border-radius:8px;border:1px solid var(--soft);background:var(--panel2);color:var(--ink);font:700 14px Lato,sans-serif;cursor:pointer}
+.layer button.on{background:var(--amber);border-color:#9a6200;color:#1f2326}
+.wire{display:flex;align-items:center;gap:8px;height:24px;margin-left:27px;padding-left:12px;border-left:3px solid var(--ok);font-size:12px;color:var(--soft)}
+.wire.cut{border-left:3px dashed var(--alarm)}
+.room{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:14px;--tone:var(--ok)}
+.room.bad{--tone:var(--alarm)}
+.temp{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px}
+.temp b{font:700 32px/1.1 "Exo 2",sans-serif;color:var(--tone)}.temp span{font-weight:700;font-size:14px}
+.room p{font-size:15px;margin-top:4px}
+.note{grid-column:1/-1;font-size:13px;margin-top:14px}
+.next{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.next a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:8px;font-weight:700;text-decoration:none;color:var(--ink);border:2px solid var(--soft)}
+.next a.main{background:var(--amber);border-color:var(--amber);color:#1f2326}
+footer{color:var(--soft);font-size:14px;padding-bottom:30px}
+@media(max-width:700px){.in{padding:0 12px}.top a{min-height:44px}main{margin:8px auto;padding:0 8px}.card{display:block;padding:10px 12px}header{margin-bottom:8px}h1{font-size:22px}.hint{font-size:14px;line-height:1.3}.layer{padding:6px 8px}.wire{height:17px;margin-left:22px}.room{margin-top:8px;padding:8px 12px;min-height:108px}.temp b{font-size:26px}.room p{font-size:14px;line-height:1.35;margin-top:2px}.note{margin-top:8px;font-size:12px;line-height:1.35}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<mask id="wl" maskUnits="userSpaceOnUse" x="600" y="700" width="800" height="360"><rect x="600" y="700" width="800" height="360" fill="#fff"/><path d="M639 784h24v38l-12 9-12-9z" fill="#000"/></mask>
+<mask id="wr" maskUnits="userSpaceOnUse" x="600" y="700" width="800" height="360"><rect x="600" y="700" width="800" height="360" fill="#fff"/><path d="M1336 860h24v-38l-12-9-12 9z" fill="#000"/></mask>
+<symbol id="mark" viewBox="612 700 776 352">
+<g fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+<path style="stroke:var(--m1)" d="M901 722H651v50M651 851v44a74 74 0 0 0 74 74h282a123 123 0 0 0 123-117"/>
+<path style="stroke:var(--m2)" d="M881 852a123 130 0 0 1 123-130h344v74M1348 878v17a74 74 0 0 1-74 74h-176"/>
+<g style="stroke:var(--m1)"><path d="M996 781v124M934 843h124M952 799l88 88M1040 799l-88 88"/><path d="M735 1006v29M794 1006v29M853 1006v29M911 1006v29M970 1006v29M1029 1006v29M1087 1006v29M1146 1006v29M1205 1006v29M1264 1006v29"/></g>
+</g>
+<circle cx="996" cy="843" r="12" style="fill:var(--m1)"/>
+<circle cx="651" cy="823" r="28" style="fill:var(--m1)" mask="url(#wl)"/>
+<circle cx="1348" cy="823" r="28" style="fill:var(--m2)" mask="url(#wr)"/>
+</symbol>
+</defs>
+</svg>
+<div class="top"><div class="in"><a href="../"><svg aria-hidden="true"><use href="#mark"/></svg><span class="word">STRATEGY HVAC</span></a><a class="all" href="../#learn">All lessons</a></div></div>
+<main>
+ <div class="card">
+  <header><h1>What a BMS actually is</h1><p class="hint">Three layers keep this room at 72 °F. Break one and see what happens.</p></header>
+  <div id="layers">
+   <section class="layer"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="5" width="28" height="19" rx="2"/><path d="M12 30h10M17 24v6M8 18l5-5 4 3 8-7"/></svg><div><h2>Front end</h2><p>Shows it: graphics, alarms, trends</p><code></code></div><button type="button" aria-label="Break front end">Break</button></section>
+   <div class="wire">Network</div>
+   <section class="layer"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="8" y="8" width="18" height="18" rx="2"/><path d="M13 3v5M21 3v5M13 26v5M21 26v5M3 13h5M3 21h5M26 13h5M26 21h5M14 17h6"/></svg><div><h2>Controller</h2><p>Decides: runs the program</p><code></code></div><button type="button" aria-label="Break controller">Break</button></section>
+   <div class="wire">Input and output wiring</div>
+   <section class="layer"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M8 19V7a3 3 0 0 1 6 0v12a5.5 5.5 0 1 1-6 0zM11 12v11M20 9h11v16H20zM20 25L31 9"/></svg><div><h2>Field devices</h2><p>Sense and act: sensor and damper</p><code></code></div><button type="button" aria-label="Break sensor">Break</button></section>
+  </div>
+  <div class="room" aria-live="polite"><div class="temp"><b></b><span></span></div><p></p></div>
+  <p class="note">Simplified for teaching. Real systems vary: some add a supervisory controller between the front end and the equipment controllers.</p>
+ </div>
+ <div class="next"><a class="main" href="https://www.youtube.com/@strategyhvac">Watch on YouTube</a><a href="../#learn">All lessons</a></div>
+ <footer>Training only. Always follow site procedures and lockout/tagout. Made-up data, not a real site.</footer>
+</main>
+<script>
+{
+ // Per state: point text for [front end, controller, field], room reading, headline, explanation, layers affected
+ const states={
+  ok:{pts:['Room 72.0 °F {ok}','Damper command 35 %','72.0 °F, damper 35 %'],t:'72.0 °F',h:'Room is comfortable',d:'The sensor reads the room, the controller decides, and the damper moves. The front end lets you watch and change settings.',hit:[]},
+  0:{pts:['No screen','Damper command 35 %','72.0 °F, damper 35 %'],t:'72.0 °F',h:'Still comfortable',d:'The controller runs its own program, so the room holds. You lose graphics, alarms, trends and schedule changes. A dead screen is not a dead building.',hit:[]},
+  1:{pts:['Room 72.0 °F {down}','Offline','Not controlled'],t:'75.8 °F',h:'Room is drifting',d:'Nothing is deciding. The screen still shows 72.0, but that is the last value it got. Check the status, not only the number.',hit:[0,2],bad:1},
+  2:{pts:['Room -- °F {fault}','Bad input: fallback','Sensor failed'],t:'Unknown',h:'Nobody can tell from here',d:'The controller is only as good as its sensor. The screen and program are fine, but the reading is not. Go to the room and check with your own meter.',hit:[0,1],bad:1}};
+ const L=[...document.querySelectorAll('.layer')],W=[...document.querySelectorAll('.wire')],B=L.map(l=>l.querySelector('button')),room=document.querySelector('.room');
+ let cur='ok';
+ const draw=()=>{
+  const s=states[cur];
+  L.forEach((l,i)=>{l.className='layer'+(cur===i?' broken':s.hit.includes(i)?' hit':'');l.querySelector('code').textContent=s.pts[i];B[i].textContent=cur===i?'Fix':'Break';B[i].classList.toggle('on',cur===i);B[i].setAttribute('aria-label',(cur===i?'Fix ':'Break ')+['front end','controller','sensor'][i])});
+  W[0].className='wire'+(cur===0||cur===1?' cut':'');W[1].className='wire'+(cur===1||cur===2?' cut':'');
+  room.className='room'+(s.bad?' bad':'');
+  room.querySelector('b').textContent=s.t;room.querySelector('span').textContent=s.h;room.querySelector('p').textContent=s.d;
+ };
+ B.forEach((b,i)=>b.addEventListener('click',()=>{cur=cur===i?'ok':i;draw()}));
+ draw();
+}
+</script>
+</body>
+</html>
