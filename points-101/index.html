@@ -59,10 +59,10 @@
  <div class="card">
   <header><h1>Points 101</h1><p class="hint"><b>Input:</b> the controller reads it. <b>Output:</b> the controller commands it. <b>Analog:</b> a range. <b>Binary:</b> two states.</p></header>
   <div>
-   <svg class="ahu" viewBox="0 0 560 116" role="img" aria-label="Air handler, from left to right: outside air damper, filter, electric heat, low-limit switch, cooling coil, supply fan, supply air sensor and duct static sensor">
-    <rect class="duct" x="8" y="14" width="544" height="88"/>
-    <g class="part"><path d="M50 18v80M40 34l20 14M40 52l20 14M40 70l20 14"/><path d="M108 18l12 13-12 13 12 14-12 13 12 13-12 13"/><path d="M168 24h16l-16 14h16l-16 14h16l-16 14h16l-16 14h16"/><path d="M228 24v60a7 7 0 0 0 14 0V36a7 7 0 0 1 14 0v56"/><path d="M296 18v80M308 18v80M320 18v80"/><circle cx="388" cy="58" r="28"/><path d="M388 58l-9-20M388 58l22-3M388 58l-13 18"/><path d="M468 14v43"/><circle cx="468" cy="62" r="5"/><path d="M518 14v30M510 44h16"/></g>
-    <circle class="ring" cy="58" r="36"/>
+   <svg class="ahu" viewBox="0 0 560 130" role="img" aria-label="Air handler, from left to right: outside air damper, filter, preheat coil with its freeze pump below, freezestat, cooling coil, heating coil, supply fan, supply air sensor and duct static sensor">
+    <rect class="duct" x="8" y="8" width="544" height="84"/>
+    <g class="part"><path d="M40 12v76M30 27l20 14M30 44l20 14M30 61l20 14"/><path d="M90 12l12 12-12 13 12 13-12 13 12 13-12 12"/><path d="M148 12v84a8 8 0 0 0 6 7M160 12v84a8 8 0 0 1-6 7"/><circle cx="154" cy="112" r="10"/><path d="M150 107l9 5-9 5z"/><path d="M208 18v58a7 7 0 0 0 14 0V30a7 7 0 0 1 14 0v52"/><path d="M272 12v76M284 12v76M296 12v76M334 12v76M346 12v76"/><circle cx="408" cy="50" r="27"/><path d="M408 50l-9-19M408 50l21-3M408 50l-13 17"/><path d="M474 8v41"/><circle cx="474" cy="54" r="5"/><path d="M524 8v29M516 37h16"/></g>
+    <circle class="ring"/>
    </svg>
    <div class="point"><span id="n"></span><h2 id="name" tabindex="-1"></h2><code id="val"></code></div>
    <div class="picks" role="group" aria-labelledby="name">
@@ -78,22 +78,22 @@
 </main>
 <script>
 {
- // x is where the point sits on the drawing
+ // x, y and r place the circle on the drawing
  const pts=[
-  {n:'Supply air temperature',v:'55.2 °F',t:'AI',x:468,d:'The sensor sends a reading that can land anywhere in a range.'},
-  {n:'Supply fan start/stop',v:'Start',t:'BO',x:388,d:'The controller tells the fan to start or stop. Two choices, nothing between.'},
-  {n:'Cooling valve command',v:'45 %',t:'AO',x:308,d:'The controller can send the valve anywhere from 0 to 100 %.'},
-  {n:'Supply fan status',v:'Running',t:'BI',x:388,d:'A current switch reports back: running or not. The start command only asks. Status is the proof.'},
-  {n:'Duct static pressure',v:'1.50 in. w.c.',t:'AI',x:518,d:'The transmitter reads pressure across a range.'},
-  {n:'Low-limit trip (freezestat)',v:'Normal',t:'BI',x:242,d:'It reports normal or tripped. It is a safety, and is often hardwired to stop the fan too.'},
-  {n:'Outside air damper command',v:'20 %',t:'AO',x:50,d:'The controller sets the damper anywhere from closed to open.'},
-  {n:'Electric heat stage 1',v:'Off',t:'BO',x:176,d:'The controller turns this stage on or off.'}];
+  {n:'Supply air temperature',v:'55.2 °F',t:'AI',x:474,d:'The sensor sends a reading that can land anywhere in a range.'},
+  {n:'Supply fan start/stop',v:'Start',t:'BO',x:408,d:'The controller tells the fan to start or stop. Two choices, nothing between.'},
+  {n:'Cooling valve command',v:'45 %',t:'AO',x:284,d:'The controller can send the valve anywhere from 0 to 100 %.'},
+  {n:'Supply fan status',v:'Running',t:'BI',x:408,d:'A current switch or the drive reports back: running or not. The start command only asks. Status is how you check.'},
+  {n:'Duct static pressure',v:'1.50 in. w.c.',t:'AI',x:524,d:'The transmitter reads pressure across a range.'},
+  {n:'Freezestat (low limit)',v:'Normal',t:'BI',x:222,d:'Normal or tripped. Some contacts open on a trip and others close, so check yours. It is often hardwired to stop the fan too.'},
+  {n:'Preheat valve command',v:'30 %',t:'AO',x:154,d:'Preheat, heating and cooling valves often get one AO each. Check the signal: on some valves, 10 V is closed.'},
+  {n:'Freeze pump start/stop',v:'Stop',t:'BO',x:154,y:112,r:15,d:'The controller starts or stops the pump that keeps water moving through the preheat coil in cold weather.'}];
  const $=id=>document.getElementById(id),picks=[...document.querySelectorAll('.picks button')],ring=document.querySelector('.ring');
  let i,score,missed,done;
  const say=(head,cls,text)=>{$('say').replaceChildren(Object.assign(document.createElement('b'),{textContent:head,className:cls}),Object.assign(document.createElement('p'),{textContent:text}))};
  const show=()=>{
   const p=pts[i];missed=done=false;
-  $('n').textContent=`Point ${i+1} of ${pts.length}`;$('name').textContent=p.n;$('val').textContent=p.v;ring.setAttribute('cx',p.x);
+  $('n').textContent=`Point ${i+1} of ${pts.length}`;$('name').textContent=p.n;$('val').textContent=p.v;ring.setAttribute('cx',p.x);ring.setAttribute('cy',p.y||50);ring.setAttribute('r',p.r||34);
   picks.forEach(b=>{b.className='';b.removeAttribute('aria-disabled')});
   $('go').hidden=true;say('What kind of point is this?','','Ask two questions. Does the controller read it or command it? Is it a range or two states?');
  };
