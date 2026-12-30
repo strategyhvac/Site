@@ -112,7 +112,7 @@
   {n:'Supply fan start/stop',v:'Start',t:'BO',k:'start',d:'The controller tells the fan to start or stop. Two choices, nothing between.'},
   {n:'Cooling valve command',v:'45 %',t:'AO',k:'cool',d:'The controller can send the valve anywhere from 0 to 100 %. Check the signal: on some valves, 10 V is closed.'},
   {n:'Supply fan status',v:'Running',t:'BI',k:'status',d:'A current switch or the drive reports back: running or not. The start command only asks. Status is how you check.'},
-  {n:'Freezestat (low limit)',v:'Normal',t:'BI',k:'freeze',d:'Normal or tripped. Some contacts open on a trip and others close, so check yours. It is often hardwired to stop the fan too.'},
+  {n:'Freezestat (low limit)',v:'Normal',t:'BI',k:'freeze',d:'Normal or tripped: two states. On a typical trip, the supply fan stops and the preheat valve opens to protect the coils.'},
   {n:'Duct static pressure',v:'1.50 in. w.c.',t:'AI',k:'press',d:'The transmitter reads pressure across a range.'},
   {n:'Supply fan speed command',v:'65 %',t:'AO',k:'speed',d:'The controller can set any speed in the range. It often speeds the fan up or down to hold duct static pressure.'},
   {n:'Outdoor air damper',v:'Open / Closed',t:'BO',k:'damper',d:'It depends on the damper’s job. This one only opens or closes: BO. One that mixes air stops anywhere between: AO.'}];
