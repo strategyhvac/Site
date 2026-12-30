@@ -113,7 +113,7 @@
   {n:'Freezestat (low limit)',v:'Normal',t:'BI',k:'freeze',d:'Normal or tripped. Some contacts open on a trip and others close, so check yours. It is often hardwired to stop the fan too.'},
   {n:'Duct static pressure',v:'1.50 in. w.c.',t:'AI',k:'press',d:'The transmitter reads pressure across a range.'},
   {n:'Supply fan speed command',v:'65 %',t:'AO',k:'speed',d:'The controller can set any speed in the range. It often speeds the fan up or down to hold duct static pressure.'},
-  {n:'Outdoor air damper',v:'Open / Closed',t:'BO',k:'damper',d:'This damper only opens or closes, so it is binary. A damper that can stop at 20 % would be an AO.'}];
+  {n:'Outdoor air damper',v:'Open / Closed',t:'BO',k:'damper',d:'It depends on the damper’s job. This one only opens or closes: BO. One that mixes air stops anywhere between: AO.'}];
  const $=id=>document.getElementById(id),ahu=document.querySelector('.ahu'),picks=[...document.querySelectorAll('.picks button')];
  let i,score,missed,done;
  const say=(head,cls,text)=>{$('say').replaceChildren(Object.assign(document.createElement('b'),{textContent:head,className:cls}),Object.assign(document.createElement('p'),{textContent:text}))};
