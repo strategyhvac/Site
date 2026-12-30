@@ -20,8 +20,17 @@
 .ahu .part{fill:none;stroke:var(--soft);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
 [id^=s-] path,[id^=s-] circle{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}[id^=s-] .b{fill:var(--fill)}
 .sym{color:var(--soft);--fill:var(--panel)}.on{color:#1f2326;--fill:var(--amber)}
-.big{grid-row:1/3;width:46px;height:46px;color:#1f2326;--fill:var(--amber)}
-.point{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:0 12px;margin:10px 0}
+.big{grid-row:1/3;position:relative;width:60px;height:60px;color:#1f2326;--fill:var(--amber)}
+.big svg{position:absolute;inset:0;width:100%;height:100%}.big .g{display:none}.big .tag{inset:7px;width:46px;height:46px}
+.big[data-g=damper] .damper,.big[data-g=fan] .fan,.big[data-g=coil] .coil{display:block}
+.big[data-g=fan] .tag{inset:auto -5px -4px auto;width:26px;height:26px}.big[data-g=coil] .tag,.big[data-g=damper] .tag{display:none}
+.wet{--full:calc((100% - var(--p)*1%)*.8333 + 8.33%);clip-path:inset(var(--full) 0 0 0);animation:fill 1.6s ease-out}
+@keyframes fill{from{clip-path:inset(92% 0 0 0)}}
+.wheel{transform-origin:108px 130px;animation:spin 1.8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.blade{--a:-90deg;animation:swing 5s ease-in-out infinite}.alt{--a:90deg}.air{animation:air 5s ease-in-out infinite}
+@keyframes swing{0%,20%,100%{transform:none}45%,75%{transform:rotate(var(--a))}}@keyframes air{0%,25%,95%,100%{opacity:0}45%,75%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.wet,.wheel,.blade,.air{animation:none}.blade{transform:rotate(var(--a))}}
+.point{display:grid;grid-template-columns:60px minmax(0,1fr) auto;align-items:center;gap:0 12px;margin:10px 0}
 .point h2{font:600 19px/1.25 "Exo 2",sans-serif;margin:0;outline:0}
 .point code{font:700 15px ui-monospace,Consolas,monospace;color:var(--link)}
 .point span{grid-column:2/4;font-size:13px;color:var(--soft)}
@@ -75,7 +84,12 @@
     <g class="part"><path d="M98 46l12 12-12 12 12 12-12 12 12 12-12 12"/><path d="M145 46h26v72h-26zM145 118l26-72"/><path d="M158 118v18"/><path d="M149 58h8M153 54v8"/><path d="M269 46h26v72h-26zM269 118l26-72"/><path d="M282 118v18"/><path d="M273 58h8"/><path d="M329 46h26v72h-26zM329 118l26-72"/><path d="M342 118v18"/><path d="M333 58h8M337 54v8"/><path d="M220 36v66a6 6 0 0 0 12 0V62"/><circle cx="414" cy="82" r="26"/><path d="M414 82l-9-18M414 82l20-3M414 82l-12 16M396 36l8 22M434 36l-9 22M482 36v46M530 36v30M522 66h16"/><circle cx="482" cy="86" r="4"/></g>
     <g class="sym"><use id="p-damper" href="#s-damper" x="9" y="47" width="70" height="70"/><use id="p-freeze" href="#s-freeze" x="203" y="4" width="34" height="34"/><use id="p-start" href="#s-start" x="375" y="4" width="34" height="34"/><use id="p-status" href="#s-status" x="421" y="4" width="34" height="34"/><use id="p-temp" href="#s-temp" x="465" y="4" width="34" height="34"/><use id="p-press" href="#s-press" x="513" y="4" width="34" height="34"/><use id="p-preheat" href="#s-valve" x="141" y="133" width="34" height="34"/><use id="p-cool" href="#s-valve" x="265" y="133" width="34" height="34"/><use id="p-heat" href="#s-valve" x="325" y="133" width="34" height="34"/></g>
    </svg>
-   <div class="point"><svg class="big" viewBox="0 0 40 40" aria-hidden="true"><use/></svg><span id="n"></span><h2 id="name" tabindex="-1"></h2><code id="val"></code></div>
+   <div class="point"><div class="big" aria-hidden="true">
+    <svg class="g damper" viewBox="0 0 240 240"><path d="M30 12h180M30 228h180" stroke="#7b8388" stroke-width="10" stroke-linecap="round"/><g class="air" fill="none" stroke="var(--link)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M34 68.5h44M162 68.5h44M194 58.5l12 10-12 10"/><path d="M34 120h44M162 120h44M194 110l12 10-12 10"/><path d="M34 171.5h44M162 171.5h44M194 161.5l12 10-12 10"/></g><g transform="translate(120 43)"><path class="blade" d="M0-25C9-12 9 12 0 25C-9 12-9-12 0-25z" fill="#f5a623" stroke="#25292c" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/></g><g transform="translate(120 94.3)"><path class="blade alt" d="M0-25C9-12 9 12 0 25C-9 12-9-12 0-25z" fill="#f5a623" stroke="#25292c" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/></g><g transform="translate(120 145.6)"><path class="blade" d="M0-25C9-12 9 12 0 25C-9 12-9-12 0-25z" fill="#f5a623" stroke="#25292c" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/></g><g transform="translate(120 196.9)"><path class="blade alt" d="M0-25C9-12 9 12 0 25C-9 12-9-12 0-25z" fill="#f5a623" stroke="#25292c" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/></g></svg>
+    <svg class="g fan" viewBox="0 0 240 240"><path d="M230 22H116A102 106 0 0 0 14 128A94 96 0 0 0 108 226A92 94 0 0 0 200 132V88H230z" fill="#e3f3e9" stroke="#25292c" stroke-linejoin="round" stroke-linecap="round" stroke-width="8"/><circle cx="108" cy="130" r="74" fill="#fff" stroke="#25292c" stroke-linejoin="round" stroke-linecap="round" stroke-width="6"/><g class="wheel" fill="#22a35f" stroke="#25292c" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><path transform="rotate(0 108 130)" d="M105 98C92 84 96 68 118 59C110 72 110 84 115 98z"/><path transform="rotate(36 108 130)" d="M105 98C92 84 96 68 118 59C110 72 110 84 115 98z"/><path transform="rotate(72 108 130)" d="M105 98C92 84 96 68 118 59C110 72 110 84 115 98z"/><path transform="rotate(108 108 130)" d="M105 98C92 84 96 68 118 59C110 72 110 84 115 98z"/><path transform="rotate(144 108 130)" d="M105 98C92 84 96 68 118 59C110 72 110 84 115 98z"/><path transform="rotate(180 108 130)" d="M105 98C92 84 96 68 118 59C110 72 110 84 115 98z"/><path transform="rotate(216 108 130)" d="M105 98C92 84 96 68 118 59C110 72 110 84 115 98z"/><path transform="rotate(252 108 130)" d="M105 98C92 84 96 68 118 59C110 72 110 84 115 98z"/><path transform="rotate(288 108 130)" d="M105 98C92 84 96 68 118 59C110 72 110 84 115 98z"/><path transform="rotate(324 108 130)" d="M105 98C92 84 96 68 118 59C110 72 110 84 115 98z"/><circle cx="108" cy="130" r="33"/></g><circle cx="108" cy="130" r="12" fill="#f5a623" stroke="#25292c" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><path d="M174 54h42M204 42l12 12-12 12" fill="none" stroke="#1387c8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="g coil " viewBox="0 0 240 240"><rect x="28" y="20" width="184" height="200" rx="6" fill="#f0f1ef"/><path d="M8 202H184a16.5 16.5 0 0 0 0-33H56a16.5 16.5 0 0 1 0-33H184a16.5 16.5 0 0 0 0-33H56a16.5 16.5 0 0 1 0-33H184a16.5 16.5 0 0 0 0-33H8" fill="none" stroke="#25292c" stroke-width="18"/><path d="M8 202H184a16.5 16.5 0 0 0 0-33H56a16.5 16.5 0 0 1 0-33H184a16.5 16.5 0 0 0 0-33H56a16.5 16.5 0 0 1 0-33H184a16.5 16.5 0 0 0 0-33H8" fill="none" stroke="#b9bfbc" stroke-width="10"/><rect x="28" y="20" width="184" height="200" rx="6" fill="none" stroke="#25292c" stroke-linejoin="round" stroke-linecap="round" stroke-width="7"/></svg><svg class="g coil wet" viewBox="0 0 240 240"><rect x="28" y="20" width="184" height="200" rx="6" fill="var(--wash)"/><path d="M8 202H184a16.5 16.5 0 0 0 0-33H56a16.5 16.5 0 0 1 0-33H184a16.5 16.5 0 0 0 0-33H56a16.5 16.5 0 0 1 0-33H184a16.5 16.5 0 0 0 0-33H8" fill="none" stroke="#25292c" stroke-width="18"/><path d="M8 202H184a16.5 16.5 0 0 0 0-33H56a16.5 16.5 0 0 1 0-33H184a16.5 16.5 0 0 0 0-33H56a16.5 16.5 0 0 1 0-33H184a16.5 16.5 0 0 0 0-33H8" fill="none" stroke="var(--water)" stroke-width="10"/><rect x="28" y="20" width="184" height="200" rx="6" fill="none" stroke="#25292c" stroke-linejoin="round" stroke-linecap="round" stroke-width="7"/></svg>
+    <svg class="tag" viewBox="0 0 40 40"><use/></svg>
+   </div><span id="n"></span><h2 id="name" tabindex="-1"></h2><code id="val"></code></div>
    <div class="picks" role="group" aria-labelledby="name">
     <button type="button" data-t="AI"><b>AI</b>Analog input</button><button type="button" data-t="AO"><b>AO</b>Analog output</button>
     <button type="button" data-t="BI"><b>BI</b>Binary input</button><button type="button" data-t="BO"><b>BO</b>Binary output</button>
@@ -89,22 +103,22 @@
 </main>
 <script>
 {
- // k is the symbol on the drawing, #p-<k>
+ // k is the symbol on the drawing (#p-<k>), g is the moving picture beside the name
  const pts=[
   {n:'Supply air temperature',v:'55.2 °F',t:'AI',k:'temp',d:'The sensor sends a reading that can land anywhere in a range.'},
-  {n:'Supply fan start/stop',v:'Start',t:'BO',k:'start',d:'The controller tells the fan to start or stop. Two choices, nothing between.'},
-  {n:'Cooling valve command',v:'45 %',t:'AO',k:'cool',d:'The controller can send the valve anywhere from 0 to 100 %.'},
-  {n:'Supply fan status',v:'Running',t:'BI',k:'status',d:'A current switch or the drive reports back: running or not. The start command only asks. Status is how you check.'},
+  {n:'Supply fan start/stop',v:'Start',t:'BO',k:'start',g:'fan',d:'The controller tells the fan to start or stop. Two choices, nothing between.'},
+  {n:'Cooling valve command',v:'45 %',t:'AO',k:'cool',g:'coil',d:'The controller can send the valve anywhere from 0 to 100 %.'},
+  {n:'Supply fan status',v:'Running',t:'BI',k:'status',g:'fan',d:'A current switch or the drive reports back: running or not. The start command only asks. Status is how you check.'},
   {n:'Duct static pressure',v:'1.50 in. w.c.',t:'AI',k:'press',d:'The transmitter reads pressure across a range.'},
   {n:'Freezestat (low limit)',v:'Normal',t:'BI',k:'freeze',d:'Normal or tripped. Some contacts open on a trip and others close, so check yours. It is often hardwired to stop the fan too.'},
-  {n:'Preheat valve command',v:'30 %',t:'AO',k:'preheat',d:'Preheat, heating and cooling valves often get one AO each. Check the signal: on some valves, 10 V is closed.'},
-  {n:'Outdoor air damper',v:'Open / Closed',t:'BO',k:'damper',d:'This damper only opens or closes, so it is binary. A damper that can stop at 20 % would be an AO.'}];
+  {n:'Preheat valve command',v:'30 %',t:'AO',k:'preheat',g:'coil',d:'Preheat, heating and cooling valves often get one AO each. Check the signal: on some valves, 10 V is closed.'},
+  {n:'Outdoor air damper',v:'Open / Closed',t:'BO',k:'damper',g:'damper',d:'This damper only opens or closes, so it is binary. A damper that can stop at 20 % would be an AO.'}];
  const $=id=>document.getElementById(id),picks=[...document.querySelectorAll('.picks button')];
  let i,score,missed,done;
  const say=(head,cls,text)=>{$('say').replaceChildren(Object.assign(document.createElement('b'),{textContent:head,className:cls}),Object.assign(document.createElement('p'),{textContent:text}))};
  const show=()=>{
   const p=pts[i];missed=done=false;
-  $('n').textContent=`Point ${i+1} of ${pts.length}`;$('name').textContent=p.n;$('val').textContent=p.v;document.querySelector('.sym .on')?.classList.remove('on');$('p-'+p.k).classList.add('on');document.querySelector('.big use').setAttribute('href',$('p-'+p.k).getAttribute('href'));
+  $('n').textContent=`Point ${i+1} of ${pts.length}`;$('name').textContent=p.n;$('val').textContent=p.v;document.querySelector('.sym .on')?.classList.remove('on');$('p-'+p.k).classList.add('on');const big=document.querySelector('.big');p.g?big.dataset.g=p.g:delete big.dataset.g;big.style.cssText=p.g==='coil'?`--p:${p.v.replace(' %','')};--water:${p.k==='cool'?'#1387c8':'#e2401f'};--wash:${p.k==='cool'?'#b5dcf2':'#f6b89a'}`:'';document.querySelector('.big use').setAttribute('href',$('p-'+p.k).getAttribute('href'));
   picks.forEach(b=>{b.className='';b.removeAttribute('aria-disabled')});
   $('go').hidden=true;say('What kind of point is this?','','Ask two questions. Does the controller read it or command it? Is it a range or two states?');
  };
