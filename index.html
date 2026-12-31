@@ -84,7 +84,7 @@ h1 b{font-weight:600;color:var(--amber)}
 .lesson td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 .lesson tr:hover td{background:var(--panel2)}
 .pt{font:600 14px "Exo 2",sans-serif;color:var(--link);white-space:nowrap}
-.go{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:44px;margin:-11px 0;font-weight:700;color:var(--link)}.go span{padding:3px 10px;border-radius:6px;background:var(--amber);color:#1f2326;font-size:13px}
+.go{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:44px;margin:-11px 0;font-weight:700;color:var(--link);text-decoration:none}.go b{text-decoration:underline}.go span{padding:3px 10px;border-radius:6px;background:var(--amber);color:#1f2326;font-size:13px}
 .st{display:inline-flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap}
 .st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
 .st.b::before{background:var(--amber)}
@@ -204,7 +204,7 @@ footer p{margin:0 0 6px}
  const links=[['YouTube','https://www.youtube.com/@strategyhvac','main'],['Instagram','https://www.instagram.com/strategyhvac/','alt'],['LinkedIn','https://www.linkedin.com/','alt']];
  const slots=[{p:2,name:'Automatic life safety',d:'Fire alarm shuts the fan down',v:'OFF',on:false},{p:8,name:'Manual operator',d:'You force the fan on from the front end',v:'ON',on:false},{p:12,name:'Program logic',d:'Unoccupied: logic turns the fan off',v:'OFF',on:false},{p:16,name:'Schedule',d:'Occupied schedule runs the fan',v:'ON',on:true}];
  const $=id=>document.getElementById(id);
- $('rows').innerHTML=weeks.map((w,i)=>`<tr><td class="pt">WK${String(i+1).padStart(2,'0')}</td><td>${w[2]?`<a class="go" href="${w[2]}">${w[0]}<span>Try it</span></a>`:`<b>${w[0]}</b>`}</td><td>${w[1]}</td><td><span class="st ${i>2?'b':''}">${i>2?'Building on it':'Basics'}</span></td></tr>`).join('');
+ $('rows').innerHTML=weeks.map((w,i)=>`<tr><td class="pt">WK${String(i+1).padStart(2,'0')}</td><td>${w[2]?`<a class="go" href="${w[2]}"><b>${w[0]}</b><span>Try it</span></a>`:`<b>${w[0]}</b>`}</td><td>${w[1]}</td><td><span class="st ${i>2?'b':''}">${i>2?'Building on it':'Basics'}</span></td></tr>`).join('');
  $('rulelist').innerHTML=rules.map(r=>`<div class="alarm"><span class="sev">${r[0]}</span><span>${r[1]}</span></div>`).join('')+'<p style="margin-top:12px;font-size:14px">Comments that break these rules get hidden or removed, and repeat offenders get blocked.</p>';
  $('links').innerHTML=links.map(l=>`<a class="btn ${l[2]}" href="${l[1]}">${l[0]}</a>`).join('');
  function draw(){
