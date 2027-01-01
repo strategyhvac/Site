@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schedules and occupancy | Strategy HVAC</title>
+<meta name="description" content="Find out why the unit shut off at 6 PM. A two-minute interactive lesson for HVAC techs.">
+<meta property="og:title" content="Schedules and occupancy | Strategy HVAC">
+<meta property="og:description" content="It shut off at 6 PM. Is it broken?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.strategyhvac.com/schedules-and-occupancy/">
+<meta name="theme-color" content="#25292c">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/exo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../lesson.css">
+<style>
+.card{align-items:start}
+.panel{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;background:light-dark(#d5d8d6,#1b1e20);border:1px solid var(--line);border-radius:6px;padding:8px}
+.fan{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-size:13px}
+.fan svg{width:100%;height:auto;max-width:170px}.fan b{font:600 24px/1.1 "Exo 2",sans-serif;color:var(--soft)}.fan i{font-style:normal}.run b{color:light-dark(#0f5a33,#45cf8d)}
+.scroll{fill:light-dark(#b9bfbc,#565d61);stroke:var(--soft);stroke-width:3;stroke-linejoin:round}.lit{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}.wheel{transform-origin:412px 90px;fill:#c3c9c6;animation:spin 1.8s linear infinite paused}.run .wheel{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.play{display:none;min-height:30px;padding:0 9px;border-radius:6px;border:2px solid var(--soft);background:var(--panel);color:var(--ink);font:700 13px/1 Lato,sans-serif;cursor:pointer;position:relative}.play::after{content:"";position:absolute;inset:-7px}
+@media(prefers-reduced-motion:reduce){.play{display:block}.fan:not(.move) .wheel{animation:none}}
+.lines{display:grid;gap:5px}
+.lines button{display:block;min-height:46px;padding:3px 9px;border-radius:6px;border:2px solid var(--soft);background:var(--panel);color:var(--ink);font:400 13px/1.25 Lato,sans-serif;text-align:left;cursor:pointer}
+.lines span{display:block;color:var(--soft)}.lines b{display:block;font-size:15px}.lines .bar{display:block}
+.lines .yes{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}.lines .no{border-color:var(--alarm);border-style:dashed}
+.bar{grid-column:1/-1;position:relative;height:8px;border-radius:4px;background:var(--line);margin:1px 2px 3px}.bar::before{content:"";position:absolute;inset:0 25%;border-radius:4px;background:var(--ok)}.bar.out::before{content:none}.bar em{position:absolute;top:-3px;width:4px;height:14px;margin-left:-2px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 2px var(--panel)}
+.lines [aria-disabled=true]{cursor:default}
+.ask{margin:12px 0 0}.ask span{font-size:13px;color:var(--soft)}.ask h2{font:600 20px/1.25 "Exo 2",sans-serif;margin:0;outline:0}
+.say{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:14px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.say b{display:block;font:600 18px/1.25 "Exo 2",sans-serif}.say .good{color:var(--ok)}.say .bad{color:var(--alarm)}
+.say p{font-size:15px}
+.say button{align-self:flex-start;min-height:44px;padding:0 18px;border:2px solid var(--amber);border-radius:8px;background:var(--amber);color:#1f2326;font:700 15px Lato,sans-serif;cursor:pointer}
+.pick{display:flex;gap:8px}.pick button{padding:2px 14px;background:var(--panel);border-color:var(--soft);color:var(--ink)}
+[hidden]{display:none!important}
+@media(max-width:700px){header{margin-bottom:5px}.ask{margin:6px 0 0;min-height:60px}.ask h2{font-size:17px}.say{margin-top:6px;padding:6px 12px 8px;min-height:136px;gap:6px}.say p{font-size:14px;line-height:1.3}.say b{font-size:16px}}
+@media(max-width:340px){.panel{grid-template-columns:60px minmax(0,1fr);gap:6px;padding:6px}.lines button{padding:3px 6px}.lines b{font-size:14px}}
+@media(min-width:701px){.panel{grid-template-columns:170px minmax(0,1fr);gap:16px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<mask id="wl" maskUnits="userSpaceOnUse" x="600" y="700" width="800" height="360"><rect x="600" y="700" width="800" height="360" fill="#fff"/><path d="M639 784h24v38l-12 9-12-9z" fill="#000"/></mask>
+<mask id="wr" maskUnits="userSpaceOnUse" x="600" y="700" width="800" height="360"><rect x="600" y="700" width="800" height="360" fill="#fff"/><path d="M1336 860h24v-38l-12-9-12 9z" fill="#000"/></mask>
+<symbol id="mark" viewBox="612 700 776 352">
+<g fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+<path style="stroke:var(--m1)" d="M901 722H651v50M651 851v44a74 74 0 0 0 74 74h282a123 123 0 0 0 123-117"/>
+<path style="stroke:var(--m2)" d="M881 852a123 130 0 0 1 123-130h344v74M1348 878v17a74 74 0 0 1-74 74h-176"/>
+<g style="stroke:var(--m1)"><path d="M996 781v124M934 843h124M952 799l88 88M1040 799l-88 88"/><path d="M735 1006v29M794 1006v29M853 1006v29M911 1006v29M970 1006v29M1029 1006v29M1087 1006v29M1146 1006v29M1205 1006v29M1264 1006v29"/></g>
+</g>
+<circle cx="996" cy="843" r="12" style="fill:var(--m1)"/>
+<circle cx="651" cy="823" r="28" style="fill:var(--m1)" mask="url(#wl)"/>
+<circle cx="1348" cy="823" r="28" style="fill:var(--m2)" mask="url(#wr)"/>
+</symbol>
+</defs>
+</svg>
+<div class="top"><div class="in"><a href="../"><svg aria-hidden="true"><use href="#mark"/></svg><span class="word">STRATEGY HVAC</span></a><a class="all" href="../#learn">All lessons</a></div></div>
+<main>
+ <div class="card">
+  <header><h1>Schedules and occupancy</h1><p class="hint"><b>Occupied:</b> run for the people inside. <b>Unoccupied:</b> stay off unless something needs the unit.</p></header>
+  <div>
+   <div class="panel">
+    <div class="fan" id="fan"><svg viewBox="366 44 100 92" aria-hidden="true"><path class="scroll" d="M464 46H412a44 44 0 1 0 44 44V78h8z"/><circle cx="412" cy="90" r="37" fill="#1f2326"/><g class="wheel"><g transform="rotate(0 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><g transform="rotate(45 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><g transform="rotate(90 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><g transform="rotate(135 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><g transform="rotate(180 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><g transform="rotate(225 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><g transform="rotate(270 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><g transform="rotate(315 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><circle cx="412" cy="90" r="8"/></g></svg><span>Supply fan</span><b id="state"></b><i id="mode"></i><button type="button" class="play" id="play" aria-label="Play motion">Play</button></div>
+    <div class="lines" role="group" aria-label="What decides if the unit runs"><button type="button" data-k="clock"><span>Controller clock</span><b></b></button><button type="button" data-k="week"><span>Weekly schedule</span><b></b><span class="bar" aria-hidden="true"><em></em></span></button><button type="button" data-k="holi"><span>Holiday</span><b></b></button><button type="button" data-k="after"><span>After-hours request</span><b></b></button><button type="button" data-k="room"><span>Room and night limits</span><b></b></button></div>
+   </div>
+   <div class="ask"><span id="n"></span><h2 id="q" tabindex="-1"></h2></div>
+  </div>
+  <div class="say"><div id="say" aria-live="polite"></div><div class="pick" id="pick" role="group" aria-labelledby="q" hidden><button type="button"></button><button type="button"></button></div><button type="button" id="go" hidden></button></div>
+  <p class="note">An after-hours request is also called an occupancy override. Names and limits vary by site.</p>
+ </div>
+ <nav class="next" aria-label="Lessons"><a class="prev" href="../why-your-override-wont-stick/"><span aria-hidden="true">‹</span>Lesson 4</a><a href="https://www.youtube.com/@strategyhvac">Watch on YouTube</a></nav>
+ <footer>Training only. Always follow site procedures and lockout/tagout. Made-up data, not a real site.</footer>
+</main>
+<script>
+{
+ // s: what the five boxes say, plus the fan (run) and the mode. at is the controller clock in hours. k is the box to tap; a step with c uses two buttons (c[a] is right). s2 is shown after the answer
+ const base={holi:'None today',after:'None',room:'74 °F, limits 60 to 85 °F',run:false,mode:'Unoccupied'};
+ const steps=[
+  {s:{clock:'Tuesday, 7:10 PM',at:19.2,room:'78 °F, limits 60 to 85 °F'},k:'week',q:'A tenant calls: it is hot and the fan is off. What turned it off?',h:'weekly schedule',d:'Occupied time ended at 6 PM. Nothing is broken. The schedule did its job.'},
+  {s:{clock:'Tuesday, 7:10 PM',at:19.2,room:'78 °F, limits 60 to 85 °F'},s2:{after:'ON until 9:10 PM',run:true,mode:'Occupied'},q:'They need to work until 9 PM tonight. What do you use?',c:['Edit the schedule','After-hours request'],a:1,w:'That would run the unit late every Tuesday until someone changes it back. Try again.',h:'after-hours request',d:'It runs the unit for two hours, then ends by itself. Nobody has to remember to undo it.'},
+  {s:{clock:'Monday, 10:00 AM',at:10,holi:'Today, OFF all day',room:'79 °F, limits 60 to 85 °F'},k:'holi',q:'The office is full on Monday morning, but the fan is off. What turned it off?',w:{week:'The weekly schedule says occupied right now. Something else beat it.'},h:'holiday',d:'A holiday beats the weekly schedule. It is on the calendar, but these tenants are working today.'},
+  {s:{clock:'Wednesday, 5:30 AM',at:5.5},k:'clock',q:'Your watch says 6:30 AM and the fan has not started. What is wrong?',w:{week:'The schedule is right: start at 6 AM. But what time does the controller think it is?'},h:'controller clock',d:'The controller is one hour behind, so it is still waiting for 6 AM. A missed daylight saving change can do this.'},
+  {s:{clock:'Sunday, 3:00 AM',at:3,out:true,room:'59 °F, limits 60 to 85 °F',run:true},k:'room',q:'It is Sunday and nobody is here, but the fan is running. What started it?',w:{week:'The weekly schedule has no occupied time on Sunday. Something else started it.'},h:'room night limit',d:'The room fell below its 60 °F night limit, so the unit came on to protect the building. That is normal.'},
+  {s:{clock:'Thursday, 5:15 AM',at:5.25,room:'66 °F, limits 60 to 85 °F'},s2:{run:true,mode:'Early start'},q:'The room must be comfortable by 6 AM. When should the unit start?',c:['At 6 AM','Before 6 AM'],a:1,w:'Then the room is still catching up when people walk in. Try again.',h:'before 6 AM',d:'A room needs time to warm up or cool down. Many systems start early on their own, so a fan running at 5:15 AM can be normal.'}];
+ const no={clock:'The clock is right, so look somewhere else.',week:'The weekly schedule is not the cause here.',holi:'No holiday is set today.',after:'Nobody has asked for extra time.',room:'The room is inside its night limits, so it is not controlling the fan.'};
+ const $=id=>document.getElementById(id),lines=[...document.querySelectorAll('.lines button')],picks=[...document.querySelectorAll('.pick button')];
+ let i,score,missed,done;
+ const say=(head,cls,text)=>{$('say').replaceChildren(Object.assign(document.createElement('b'),{textContent:head,className:cls}),Object.assign(document.createElement('p'),{textContent:text}))};
+ const draw=s=>{
+  const v={...base,week:'Mon–Fri, 6 AM–6 PM',...s};
+  lines.forEach(b=>{b.className='';b.querySelector('b').textContent=v[b.dataset.k]});
+  const bar=document.querySelector('.bar');bar.classList.toggle('out',!!v.out);bar.firstChild.style.left=v.at/24*100+'%';
+  $('state').textContent=v.run?'ON':'OFF';$('mode').textContent=v.mode;$('fan').classList.toggle('run',v.run);
+ };
+ const lock=on=>lines.forEach(b=>on?b.setAttribute('aria-disabled','true'):b.removeAttribute('aria-disabled'));
+ const show=()=>{
+  const s=steps[i];missed=done=false;draw(s.s);
+  $('n').textContent=`Question ${i+1} of ${steps.length}`;$('q').textContent=s.q;
+  lock(!!s.c);$('pick').hidden=!s.c;$('go').hidden=true;
+  if(s.c)picks.forEach((b,x)=>b.textContent=s.c[x]);
+  s.c?say('Pick one','','Think about what happens next.'):say('Tap the box that explains it','','The mark on the schedule bar is the controller’s time. Green is occupied.');
+ };
+ const right=()=>{
+  const s=steps[i];done=true;if(!missed)score++;lock(true);$('pick').hidden=true;
+  if(s.s2)draw({...s.s,...s.s2});
+  say(`Correct: ${s.h}`,'good',s.d);
+  $('go').textContent=i<steps.length-1?'Next question':'See my score';$('go').hidden=false;$('go').focus({preventScroll:true});
+ };
+ lines.forEach(b=>b.addEventListener('click',()=>{
+  const s=steps[i],k=b.dataset.k;
+  if(done||!s||s.c)return;
+  if(k===s.k){right();b.classList.add('yes')}
+  else{missed=true;b.classList.add('no');say('Not that one','bad',(s.w?.[k]||no[k])+' Try again.')}
+ }));
+ picks.forEach((b,x)=>b.addEventListener('click',()=>{
+  const s=steps[i];
+  if(x===s.a)right();else{missed=true;say('Not that one','bad',s.w)}
+ }));
+ $('play').addEventListener('click',()=>{const t=$('fan').classList.toggle('move')?'Stop':'Play';$('play').textContent=t;$('play').setAttribute('aria-label',t+' motion')});
+ $('go').addEventListener('click',()=>{
+  if(i<steps.length-1){i++;show();$('q').focus({preventScroll:true})}
+  else if(i===steps.length-1){i++;say(`You got ${score} of ${steps.length} on the first try`,score>4?'good':'','“Why is it off?” Check the clock, the weekly schedule, the holidays and the after-hours requests before you open a panel.');$('go').textContent='Start over'}
+  else{start();$('q').focus({preventScroll:true})}
+ });
+ const start=()=>{i=score=0;show()};
+ start();
+}
+</script>
+</body>
+</html>
