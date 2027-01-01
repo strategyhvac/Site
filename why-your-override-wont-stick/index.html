@@ -60,7 +60,7 @@
 <div class="top"><div class="in"><a href="../"><svg aria-hidden="true"><use href="#mark"/></svg><span class="word">STRATEGY HVAC</span></a><a class="all" href="../#learn">All lessons</a></div></div>
 <main>
  <div class="card">
-  <header><h1>Why your override won’t stick</h1><p class="hint">Every command goes on a numbered line. <b>The lowest number with a value wins.</b> Empty lines don’t count.</p></header>
+  <header><h1>Why your override won’t stick</h1><p class="hint">Every command goes on a numbered line. <b>The lowest number with a value wins.</b> Null means the line is empty.</p></header>
   <div>
    <div class="panel">
     <div class="fan" id="fan"><svg viewBox="366 44 100 92" aria-hidden="true"><path class="scroll" d="M464 46H412a44 44 0 1 0 44 44V78h8z"/><circle cx="412" cy="90" r="37" fill="#1f2326"/><g class="wheel"><g transform="rotate(0 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><g transform="rotate(45 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><g transform="rotate(90 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><g transform="rotate(135 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><g transform="rotate(180 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><g transform="rotate(225 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><g transform="rotate(270 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><g transform="rotate(315 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><circle cx="412" cy="90" r="8"/></g></svg><span>Supply fan</span><b id="state"></b><button type="button" class="play" id="play" aria-label="Play motion">Play</button></div>
@@ -69,7 +69,7 @@
    <div class="ask"><span id="n"></span><h2 id="q" tabindex="-1"></h2></div>
   </div>
   <div class="say"><div id="say" aria-live="polite"></div><div class="pick" id="pick" role="group" aria-labelledby="q" hidden><button type="button"></button><button type="button"></button></div><button type="button" id="go" hidden></button></div>
-  <p class="note">Some systems call release “Auto” or “Null”. How each priority is used varies by site.</p>
+  <p class="note">Some systems call release “Auto”. How each priority is used varies by site.</p>
  </div>
  <nav class="next" aria-label="Lessons"><a class="prev" href="../reading-an-ahu-graphic/"><span aria-hidden="true">‹</span>Lesson 3</a><a href="https://www.youtube.com/@strategyhvac">Watch on YouTube</a></nav>
  <footer>Training only. Always follow site procedures and lockout/tagout. Made-up data, not a real site.</footer>
@@ -83,13 +83,13 @@
   {l:{5:'OFF',8:'ON',16:'ON'},q:'You need the fan back. What do you do?',c:['Override at 2','Find the cause'],a:1,w:'Line 2 is for life safety, and you could freeze the coil. Try again.',h:'find the cause',d:'The freezestat tripped for a reason. Find out why it is cold, fix it, then reset it. Never outrank a safety.'},
   {l:{16:'OFF'},q:'Another tech commands ON at 16. Later it is OFF. Which line did that?',d:'The schedule writes on line 16 too. On the same line, the last write wins, so it replaced the tech’s ON.'},
   {l:{8:'ON',16:'OFF'},q:'It is 6 PM and the schedule says OFF. Which line keeps the fan on?',d:'That is your override from this morning. It stays until someone releases it.'},
-  {l:{8:'ON',16:'OFF'},l2:{16:'OFF'},q:'You are done. How do you give the fan back to the schedule?',c:['Command OFF','Release it'],a:1,w:'OFF at 8 is still an override. It would hold the fan off tomorrow morning. Try again.',h:'release it',d:'Release empties your line, so the schedule is in charge again. It says OFF, and the fan stops.'}];
+  {l:{8:'ON',16:'OFF'},l2:{16:'OFF'},q:'You are done. How do you give the fan back to the schedule?',c:['Command OFF','Release it'],a:1,w:'OFF at 8 is still an override. It would hold the fan off tomorrow morning. Try again.',h:'release it',d:'Your line went from ON to null. Null tells you the override is released. The schedule is in charge again, so the fan stops.'}];
  const $=id=>document.getElementById(id),lines=[...document.querySelectorAll('.lines button')],picks=[...document.querySelectorAll('.pick button')];
  let i,score,missed,done;
  const say=(head,cls,text)=>{$('say').replaceChildren(Object.assign(document.createElement('b'),{textContent:head,className:cls}),Object.assign(document.createElement('p'),{textContent:text}))};
  const winner=l=>Math.min(...Object.keys(l));
  const draw=l=>{
-  lines.forEach(b=>{const v=l[b.dataset.p];b.className=v?v.toLowerCase():'';const e=b.querySelector('b');e.textContent=v||'–';v?e.removeAttribute('aria-label'):e.setAttribute('aria-label','empty')});
+  lines.forEach(b=>{const v=l[b.dataset.p];b.className=v?v.toLowerCase():'';const e=b.querySelector('b');e.textContent=v||'null'});
   const v=l[winner(l)];$('state').textContent=v;$('fan').classList.toggle('run',v==='ON');
  };
  const lock=on=>lines.forEach(b=>on?b.setAttribute('aria-disabled','true'):b.removeAttribute('aria-disabled'));
@@ -102,7 +102,7 @@
  };
  const right=head=>{
   const s=steps[i];done=true;if(!missed)score++;lock(true);$('pick').hidden=true;
-  if(s.l2)draw(s.l2);
+  if(s.l2){draw(s.l2);lines.find(b=>b.dataset.p==='8').classList.add('yes')}
   say(`Correct: ${head}`,'good',s.d);
   $('go').textContent=i<steps.length-1?'Next question':'See my score';$('go').hidden=false;$('go').focus({preventScroll:true});
  };
@@ -110,7 +110,7 @@
   const s=steps[i],p=+b.dataset.p;
   if(done||!s||s.c)return;
   if(p===winner(s.l)){right(`line ${p}`);b.classList.add('yes')}
-  else{missed=true;b.classList.add('no');say(`Not line ${p}`,'bad',s.l[p]?`Line ${p} says ${s.l[p]}, but a lower number has a value too. Try again.`:`Line ${p} is empty, so it has no say. Try again.`)}
+  else{missed=true;b.classList.add('no');say(`Not line ${p}`,'bad',s.l[p]?`Line ${p} says ${s.l[p]}, but a lower number has a value too. Try again.`:`Line ${p} is null, so it has no say. Try again.`)}
  }));
  picks.forEach((b,x)=>b.addEventListener('click',()=>{
   const s=steps[i];
