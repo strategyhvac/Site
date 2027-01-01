@@ -92,7 +92,7 @@
   {q:'Tap the air temperature you have now.',k:'sat',h:'actual',d:'The air is 61.5 °F. Follow the line: it ends at a sensor in the duct.'},
   {q:'Tap what the cooling valve is being told to do.',k:'clg',h:'command',d:'The controller is asking for 100 %, fully open. Asking is not the same as moving.'},
   {q:'Tap the proof that the fan is running.',k:'sts',h:'status',d:'Status comes back from the fan, so it is an actual too. Fan speed, 65 %, is only a command.'},
-  {q:'One actual is missing its setpoint. Tap that actual.',k:'sat',h:'61.5 °F',d:'The air is 6.5 °F too warm. Duct static is fine: 1.50 wanted, 1.50 measured.'},
+  {q:'Which reading is not at its setpoint? Tap it.',k:'sat',p:'Compare the supply air temp with its setpoint. Then do the same for duct static.',h:'supply air temp',d:'You want 55.0 °F but have 61.5 °F, so the air is 6.5 °F too warm. Duct static is fine: you want 1.50 and have 1.50.'},
   {q:'Cooling says 100 %, but the air is too warm. Is the valve open?',h:'can’t tell yet',d:'100 % is only the command. Some jobs leave out valve feedback because every point costs money. So go look: did the valve move? Is cold water flowing?'}];
  const what={tsp:'the air temperature setpoint. It is a target',psp:'the static setpoint. It is a target for duct pressure',sat:'the supply air temperature. It is an actual, from a sensor',dsp:'the duct static. It is an actual, from a pressure sensor',clg:'the cooling valve command. It is what the controller asks for',htg:'the heating valve command. It is what the controller asks for',spd:'the fan speed command. It is what the controller asks for',sts:'the fan status. It is an actual, reported back from the fan'};
  const $=id=>document.getElementById(id),tags=[...document.querySelectorAll('.tags button')];
@@ -103,7 +103,7 @@
   const s=steps[i];missed=done=false;
   $('n').textContent=`Question ${i+1} of ${steps.length}`;$('q').textContent=s.q;
   tags.forEach(b=>b.className='');lock(!s.k);$('yn').hidden=!!s.k;$('go').hidden=true;
-  s.k?say('Tap a number on the graphic','','A line shows which equipment a number belongs to.'):say('What does the graphic prove?','','Think about what 100 % really is.');
+  s.k?say('Tap a number on the graphic','',s.p||'A line shows which equipment a number belongs to.'):say('What does the graphic prove?','','Think about what 100 % really is.');
  };
  const right=()=>{
   const s=steps[i];done=true;if(!missed)score++;lock(true);$('yn').hidden=true;
