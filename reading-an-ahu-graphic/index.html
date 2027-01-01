@@ -93,7 +93,7 @@
   {q:'Tap what the cooling valve is being told to do.',k:'clg',h:'command',d:'The controller is asking for 100 %, fully open. Asking is not the same as moving.'},
   {q:'Tap the proof that the fan is running.',k:'sts',h:'status',d:'Status comes back from the fan, so it is an actual too. Fan speed, 65 %, is only a command.'},
   {q:'One actual is missing its setpoint. Tap that actual.',k:'sat',h:'61.5 °F',d:'The air is 6.5 °F too warm. Duct static is fine: 1.50 wanted, 1.50 measured.'},
-  {q:'Cooling says 100 %, but the air is too warm. Is the valve open?',h:'can’t tell yet',d:'100 % is only the command, and so is the blue coil. Go look: did the valve move, and is cold water flowing?'}];
+  {q:'Cooling says 100 %, but the air is too warm. Is the valve open?',h:'can’t tell yet',d:'100 % is only the command. Some jobs leave out valve feedback because every point costs money. So go look: did the valve move? Is cold water flowing?'}];
  const what={tsp:'the air temperature setpoint. It is a target',psp:'the static setpoint. It is a target for duct pressure',sat:'the supply air temperature. It is an actual, from a sensor',dsp:'the duct static. It is an actual, from a pressure sensor',clg:'the cooling valve command. It is what the controller asks for',htg:'the heating valve command. It is what the controller asks for',spd:'the fan speed command. It is what the controller asks for',sts:'the fan status. It is an actual, reported back from the fan'};
  const $=id=>document.getElementById(id),tags=[...document.querySelectorAll('.tags button')];
  let i,score,missed,done;
