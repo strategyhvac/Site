@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why your override won’t stick | Strategy HVAC</title>
+<meta name="description" content="Find out which BACnet priority took over your fan. A two-minute interactive lesson for HVAC techs.">
+<meta property="og:title" content="Why your override won’t stick | Strategy HVAC">
+<meta property="og:description" content="You said ON. The fan said no. Who won?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.strategyhvac.com/why-your-override-wont-stick/">
+<meta name="theme-color" content="#25292c">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/exo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../lesson.css">
+<style>
+.card{align-items:start}
+.panel{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;background:light-dark(#d5d8d6,#1b1e20);border:1px solid var(--line);border-radius:6px;padding:8px}
+.fan{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-size:13px}
+.fan svg{width:100%;height:auto;max-width:170px}.fan b{font:600 24px/1.1 "Exo 2",sans-serif;color:var(--soft)}.run b{color:light-dark(#0f5a33,#45cf8d)}
+.scroll{fill:light-dark(#b9bfbc,#565d61);stroke:var(--soft);stroke-width:3;stroke-linejoin:round}.lit{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}.wheel{transform-origin:412px 90px;fill:#c3c9c6;animation:spin 1.8s linear infinite paused}.run .wheel{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.play{display:none;min-height:30px;padding:0 9px;border-radius:6px;border:2px solid var(--soft);background:var(--panel);color:var(--ink);font:700 13px/1 Lato,sans-serif;cursor:pointer;position:relative}.play::after{content:"";position:absolute;inset:-7px}
+@media(prefers-reduced-motion:reduce){.play{display:block}.fan:not(.move) .wheel{animation:none}}
+.lines{display:grid;gap:5px}
+.lines button{display:grid;grid-template-columns:2.1em minmax(0,1fr) auto;align-items:center;gap:8px;min-height:44px;padding:2px 10px 2px 5px;border-radius:6px;border:2px solid var(--soft);background:var(--panel);color:var(--ink);font:400 15px/1.15 Lato,sans-serif;text-align:left;cursor:pointer}
+.lines i{font:700 15px/1.7 "Exo 2",sans-serif;text-align:center;border-radius:4px;background:var(--panel2)}
+.lines b{font-size:16px;color:var(--soft)}.lines .on b{color:var(--ok)}.lines .off b{color:var(--ink)}
+.lines .yes{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}.lines .no{border-color:var(--alarm);border-style:dashed}
+.lines [aria-disabled=true]{cursor:default}
+.ask{margin:12px 0 0}.ask span{font-size:13px;color:var(--soft)}.ask h2{font:600 20px/1.25 "Exo 2",sans-serif;margin:0;outline:0}
+.say{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:14px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.say b{display:block;font:600 18px/1.25 "Exo 2",sans-serif}.say .good{color:var(--ok)}.say .bad{color:var(--alarm)}
+.say p{font-size:15px}
+.say button{align-self:flex-start;min-height:44px;padding:0 18px;border:2px solid var(--amber);border-radius:8px;background:var(--amber);color:#1f2326;font:700 15px Lato,sans-serif;cursor:pointer}
+.pick{display:flex;gap:8px}.pick button{padding:2px 14px;background:var(--panel);border-color:var(--soft);color:var(--ink)}
+[hidden]{display:none!important}
+@media(max-width:700px){header{margin-bottom:5px}.ask{margin:6px 0 0;min-height:60px}.ask h2{font-size:17px}.say{margin-top:6px;padding:6px 12px 8px;min-height:136px;gap:6px}.say p{font-size:14px;line-height:1.3}.say b{font-size:16px}}
+@media(max-width:340px){.panel{grid-template-columns:60px minmax(0,1fr);gap:6px;padding:6px}.lines button{grid-template-columns:1.5em minmax(0,1fr) auto;gap:5px;padding:2px 5px 2px 3px;font-size:14px}.lines b{font-size:14px}}
+@media(min-width:701px){.panel{grid-template-columns:170px minmax(0,1fr);gap:16px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<mask id="wl" maskUnits="userSpaceOnUse" x="600" y="700" width="800" height="360"><rect x="600" y="700" width="800" height="360" fill="#fff"/><path d="M639 784h24v38l-12 9-12-9z" fill="#000"/></mask>
+<mask id="wr" maskUnits="userSpaceOnUse" x="600" y="700" width="800" height="360"><rect x="600" y="700" width="800" height="360" fill="#fff"/><path d="M1336 860h24v-38l-12-9-12 9z" fill="#000"/></mask>
+<symbol id="mark" viewBox="612 700 776 352">
+<g fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+<path style="stroke:var(--m1)" d="M901 722H651v50M651 851v44a74 74 0 0 0 74 74h282a123 123 0 0 0 123-117"/>
+<path style="stroke:var(--m2)" d="M881 852a123 130 0 0 1 123-130h344v74M1348 878v17a74 74 0 0 1-74 74h-176"/>
+<g style="stroke:var(--m1)"><path d="M996 781v124M934 843h124M952 799l88 88M1040 799l-88 88"/><path d="M735 1006v29M794 1006v29M853 1006v29M911 1006v29M970 1006v29M1029 1006v29M1087 1006v29M1146 1006v29M1205 1006v29M1264 1006v29"/></g>
+</g>
+<circle cx="996" cy="843" r="12" style="fill:var(--m1)"/>
+<circle cx="651" cy="823" r="28" style="fill:var(--m1)" mask="url(#wl)"/>
+<circle cx="1348" cy="823" r="28" style="fill:var(--m2)" mask="url(#wr)"/>
+</symbol>
+</defs>
+</svg>
+<div class="top"><div class="in"><a href="../"><svg aria-hidden="true"><use href="#mark"/></svg><span class="word">STRATEGY HVAC</span></a><a class="all" href="../#learn">All lessons</a></div></div>
+<main>
+ <div class="card">
+  <header><h1>Why your override won’t stick</h1><p class="hint">Every command goes on a numbered line. <b>The lowest number with a value wins.</b> Empty lines don’t count.</p></header>
+  <div>
+   <div class="panel">
+    <div class="fan" id="fan"><svg viewBox="366 44 100 92" aria-hidden="true"><path class="scroll" d="M464 46H412a44 44 0 1 0 44 44V78h8z"/><circle cx="412" cy="90" r="37" fill="#1f2326"/><g class="wheel"><g transform="rotate(0 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><g transform="rotate(45 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><g transform="rotate(90 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><g transform="rotate(135 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><g transform="rotate(180 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><g transform="rotate(225 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><g transform="rotate(270 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><g transform="rotate(315 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><circle cx="412" cy="90" r="8"/></g></svg><span>Supply fan</span><b id="state"></b><button type="button" class="play" id="play" aria-label="Play motion">Play</button></div>
+    <div class="lines" role="group" aria-label="Priority lines for the supply fan"><button type="button" data-p="2"><i>2</i><span>Fire alarm</span><b></b></button><button type="button" data-p="5"><i>5</i><span>Freezestat</span><b></b></button><button type="button" data-p="8"><i>8</i><span>You, the operator</span><b></b></button><button type="button" data-p="12"><i>12</i><span>Program</span><b></b></button><button type="button" data-p="16"><i>16</i><span>Schedule</span><b></b></button></div>
+   </div>
+   <div class="ask"><span id="n"></span><h2 id="q" tabindex="-1"></h2></div>
+  </div>
+  <div class="say"><div id="say" aria-live="polite"></div><div class="pick" id="pick" role="group" aria-labelledby="q" hidden><button type="button"></button><button type="button"></button></div><button type="button" id="go" hidden></button></div>
+  <p class="note">Some systems call release “Auto” or “Null”. How each priority is used varies by site.</p>
+ </div>
+ <nav class="next" aria-label="Lessons"><a class="prev" href="../reading-an-ahu-graphic/"><span aria-hidden="true">‹</span>Lesson 3</a><a href="https://www.youtube.com/@strategyhvac">Watch on YouTube</a></nav>
+ <footer>Training only. Always follow site procedures and lockout/tagout. Made-up data, not a real site.</footer>
+</main>
+<script>
+{
+ // l: the lines that hold a value. The lowest one controls the fan. Steps with c use two buttons (c[a] is right) instead of tapping a line; l2 is shown after the answer
+ const steps=[
+  {l:{8:'ON',16:'OFF'},q:'You override the fan ON at 8. Which line controls it?',d:'8 is lower than 16, so your ON beats the schedule’s OFF. The fan runs.'},
+  {l:{5:'OFF',8:'ON',16:'ON'},q:'The fan stops. Your line still says ON. Which line took over?',d:'The freezestat wrote OFF at 5, and 5 beats 8. Your override is still there. It is just losing.'},
+  {l:{5:'OFF',8:'ON',16:'ON'},q:'You need the fan back. What do you do?',c:['Override at 2','Find the cause'],a:1,w:'Line 2 is for life safety, and you could freeze the coil. Try again.',h:'find the cause',d:'The freezestat tripped for a reason. Find out why it is cold, fix it, then reset it. Never outrank a safety.'},
+  {l:{16:'OFF'},q:'Another tech commands ON at 16. Later it is OFF. Which line did that?',d:'The schedule writes on line 16 too. On the same line, the last write wins, so it replaced the tech’s ON.'},
+  {l:{8:'ON',16:'OFF'},q:'It is 6 PM and the schedule says OFF. Which line keeps the fan on?',d:'That is your override from this morning. It stays until someone releases it.'},
+  {l:{8:'ON',16:'OFF'},l2:{16:'OFF'},q:'You are done. How do you give the fan back to the schedule?',c:['Command OFF','Release it'],a:1,w:'OFF at 8 is still an override. It would hold the fan off tomorrow morning. Try again.',h:'release it',d:'Release empties your line, so the schedule is in charge again. It says OFF, and the fan stops.'}];
+ const $=id=>document.getElementById(id),lines=[...document.querySelectorAll('.lines button')],picks=[...document.querySelectorAll('.pick button')];
+ let i,score,missed,done;
+ const say=(head,cls,text)=>{$('say').replaceChildren(Object.assign(document.createElement('b'),{textContent:head,className:cls}),Object.assign(document.createElement('p'),{textContent:text}))};
+ const winner=l=>Math.min(...Object.keys(l));
+ const draw=l=>{
+  lines.forEach(b=>{const v=l[b.dataset.p];b.className=v?v.toLowerCase():'';const e=b.querySelector('b');e.textContent=v||'–';v?e.removeAttribute('aria-label'):e.setAttribute('aria-label','empty')});
+  const v=l[winner(l)];$('state').textContent=v;$('fan').classList.toggle('run',v==='ON');
+ };
+ const lock=on=>lines.forEach(b=>on?b.setAttribute('aria-disabled','true'):b.removeAttribute('aria-disabled'));
+ const show=()=>{
+  const s=steps[i];missed=done=false;draw(s.l);
+  $('n').textContent=`Question ${i+1} of ${steps.length}`;$('q').textContent=s.q;
+  lock(!!s.c);$('pick').hidden=!s.c;$('go').hidden=true;
+  if(s.c)picks.forEach((b,x)=>b.textContent=s.c[x]);
+  s.c?say('Pick one','','Think about what happens next.'):say('Tap a line','','Look for the lowest number with a value.');
+ };
+ const right=head=>{
+  const s=steps[i];done=true;if(!missed)score++;lock(true);$('pick').hidden=true;
+  if(s.l2)draw(s.l2);
+  say(`Correct: ${head}`,'good',s.d);
+  $('go').textContent=i<steps.length-1?'Next question':'See my score';$('go').hidden=false;$('go').focus({preventScroll:true});
+ };
+ lines.forEach(b=>b.addEventListener('click',()=>{
+  const s=steps[i],p=+b.dataset.p;
+  if(done||!s||s.c)return;
+  if(p===winner(s.l)){right(`line ${p}`);b.classList.add('yes')}
+  else{missed=true;b.classList.add('no');say(`Not line ${p}`,'bad',s.l[p]?`Line ${p} says ${s.l[p]}, but a lower number has a value too. Try again.`:`Line ${p} is empty, so it has no say. Try again.`)}
+ }));
+ picks.forEach((b,x)=>b.addEventListener('click',()=>{
+  const s=steps[i];
+  if(x===s.a)right(s.h);else{missed=true;say('Not that one','bad',s.w)}
+ }));
+ $('play').addEventListener('click',()=>{const t=$('fan').classList.toggle('move')?'Stop':'Play';$('play').textContent=t;$('play').setAttribute('aria-label',t+' motion')});
+ $('go').addEventListener('click',()=>{
+  if(i<steps.length-1){i++;show();$('q').focus({preventScroll:true})}
+  else if(i===steps.length-1){i++;say(`You got ${score} of ${steps.length} on the first try`,score>4?'good':'','Override not working? Look for a lower number with a value. Finished? Release your line.');$('go').textContent='Start over'}
+  else{start();$('q').focus({preventScroll:true})}
+ });
+ const start=()=>{i=score=0;show()};
+ start();
+}
+</script>
+</body>
+</html>
