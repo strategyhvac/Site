@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading an AHU graphic | Strategy HVAC</title>
+<meta name="description" content="Tell setpoint, actual and command apart on an air handler graphic. A two-minute interactive lesson for HVAC techs.">
+<meta property="og:title" content="Reading an AHU graphic | Strategy HVAC">
+<meta property="og:description" content="The valve says 100 %. Is it open?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.strategyhvac.com/reading-an-ahu-graphic/">
+<meta name="theme-color" content="#25292c">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/exo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../lesson.css">
+<style>
+.card{align-items:start}
+.gfx{position:relative;background:light-dark(#d5d8d6,#1b1e20);border:1px solid var(--line);border-radius:6px;padding:6px}
+.tags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tags button{min-height:52px;padding:3px 2px;border-radius:6px;border:2px solid var(--soft);background:var(--panel);color:var(--ink);font:400 12px/1.15 Lato,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.tags b{font:700 15px/1.2 ui-monospace,Consolas,monospace;color:var(--link);white-space:nowrap}
+.tags .yes{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}.tags .no{border-color:var(--alarm);border-style:dashed}
+.tags [aria-disabled=true]{cursor:default}
+.ahu{display:block;width:100%;height:auto}
+.duct{fill:light-dark(#f4f5f3,#33383b);stroke:var(--soft);stroke-width:2}
+.part{fill:none;stroke:var(--soft);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.blade{fill:var(--soft)}.tube{fill:none;stroke:var(--line);stroke-width:7}.full .tube{stroke:#1387c8}.wash{fill:#1387c8;opacity:.3}
+.scroll{fill:light-dark(#b9bfbc,#565d61);stroke:var(--soft);stroke-width:3;stroke-linejoin:round}.lit{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}.wheel{transform-origin:412px 90px;fill:#c3c9c6;animation:spin 1.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.play{display:none;position:absolute;left:25%;top:50%;transform:translate(-50%,-50%);min-height:28px;padding:0 5px;border-radius:6px;border:2px solid var(--soft);background:var(--panel);color:var(--ink);font:700 13px/1 Lato,sans-serif;cursor:pointer}.play::after{content:"";position:absolute;inset:-6px}
+@media(prefers-reduced-motion:reduce){.play{display:block}.ahu:not(.move) .wheel{animation:none}}
+.ask{margin:12px 0 0}.ask span{font-size:13px;color:var(--soft)}.ask h2{font:600 20px/1.25 "Exo 2",sans-serif;margin:0;outline:0}
+.say{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:14px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.say b{display:block;font:600 18px/1.25 "Exo 2",sans-serif}.say .good{color:var(--ok)}.say .bad{color:var(--alarm)}
+.say p{font-size:15px}
+.say button{align-self:flex-start;min-height:44px;padding:0 18px;border:2px solid var(--amber);border-radius:8px;background:var(--amber);color:#1f2326;font:700 15px Lato,sans-serif;cursor:pointer}
+.yn{display:flex;gap:8px}.yn button{background:var(--panel);border-color:var(--soft);color:var(--ink)}
+[hidden]{display:none!important}
+@media(max-width:700px){header{margin-bottom:5px}.ask{margin:6px 0 0;min-height:60px}.ask h2{font-size:17px}.say{margin-top:6px;padding:6px 12px 8px;min-height:136px;gap:6px}.say p{font-size:14px;line-height:1.3}.say b{font-size:16px}}
+@media(max-width:360px){.tags{gap:4px}.tags button{font-size:11px}.tags b{font-size:13px}}@media(max-width:340px){.tags b{font-size:11px}.play{padding:0 2px;font-size:12px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<mask id="wl" maskUnits="userSpaceOnUse" x="600" y="700" width="800" height="360"><rect x="600" y="700" width="800" height="360" fill="#fff"/><path d="M639 784h24v38l-12 9-12-9z" fill="#000"/></mask>
+<mask id="wr" maskUnits="userSpaceOnUse" x="600" y="700" width="800" height="360"><rect x="600" y="700" width="800" height="360" fill="#fff"/><path d="M1336 860h24v-38l-12-9-12 9z" fill="#000"/></mask>
+<symbol id="mark" viewBox="612 700 776 352">
+<g fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+<path style="stroke:var(--m1)" d="M901 722H651v50M651 851v44a74 74 0 0 0 74 74h282a123 123 0 0 0 123-117"/>
+<path style="stroke:var(--m2)" d="M881 852a123 130 0 0 1 123-130h344v74M1348 878v17a74 74 0 0 1-74 74h-176"/>
+<g style="stroke:var(--m1)"><path d="M996 781v124M934 843h124M952 799l88 88M1040 799l-88 88"/><path d="M735 1006v29M794 1006v29M853 1006v29M911 1006v29M970 1006v29M1029 1006v29M1087 1006v29M1146 1006v29M1205 1006v29M1264 1006v29"/></g>
+</g>
+<circle cx="996" cy="843" r="12" style="fill:var(--m1)"/>
+<circle cx="651" cy="823" r="28" style="fill:var(--m1)" mask="url(#wl)"/>
+<circle cx="1348" cy="823" r="28" style="fill:var(--m2)" mask="url(#wr)"/>
+</symbol>
+</defs>
+</svg>
+<div class="top"><div class="in"><a href="../"><svg aria-hidden="true"><use href="#mark"/></svg><span class="word">STRATEGY HVAC</span></a><a class="all" href="../#learn">All lessons</a></div></div>
+<main>
+ <div class="card">
+  <header><h1>Reading an AHU graphic</h1><p class="hint"><b>Setpoint:</b> what you want. <b>Actual:</b> what you have. <b>Command:</b> what the controller asks for.</p></header>
+  <div>
+   <div class="gfx" role="group" aria-label="Air handler graphic">
+    <div class="tags"><button type="button" data-k="tsp"><span>Air temp setpoint</span><b>55.0 °F</b></button><button type="button" data-k="psp"><span>Static setpoint</span><b>1.50 in.</b></button><button type="button" data-k="sat"><span>Supply air temp</span><b>61.5 °F</b></button><button type="button" data-k="dsp"><span>Duct static</span><b>1.50 in.</b></button></div>
+    <svg class="ahu" viewBox="0 0 400 130" role="img" aria-label="Air handler, from left to right: open outdoor air damper, cooling coil drawn full, heating coil drawn empty, running supply fan, supply air temperature sensor and duct static sensor">
+     <rect class="duct" x="2" y="17" width="396" height="96"/>
+     <path class="blade" transform="translate(14 34) rotate(90)" d="M0-11.5C5-5 5 5 0 11.5C-5 5-5-5 0-11.5z"/><path class="blade" transform="translate(14 55) rotate(90)" d="M0-11.5C5-5 5 5 0 11.5C-5 5-5-5 0-11.5z"/><path class="blade" transform="translate(14 76) rotate(90)" d="M0-11.5C5-5 5 5 0 11.5C-5 5-5-5 0-11.5z"/><path class="blade" transform="translate(14 97) rotate(90)" d="M0-11.5C5-5 5 5 0 11.5C-5 5-5-5 0-11.5z"/>
+     <g class="full" transform="translate(-226 -25)"><rect class="wash" x="257" y="44" width="38" height="92"/><path class="tube" d="M267 129H283a6.5 6.5 0 0 0 0-13H269a6.5 6.5 0 0 1 0-13H283a6.5 6.5 0 0 0 0-13H269a6.5 6.5 0 0 1 0-13H283a6.5 6.5 0 0 0 0-13H269a6.5 6.5 0 0 1 0-13H283"/></g>
+     <path class="tube" transform="translate(-126 -25)" d="M267 129H283a6.5 6.5 0 0 0 0-13H269a6.5 6.5 0 0 1 0-13H283a6.5 6.5 0 0 0 0-13H269a6.5 6.5 0 0 1 0-13H283a6.5 6.5 0 0 0 0-13H269a6.5 6.5 0 0 1 0-13H283"/>
+     <g class="part"><path d="M31 19h38v92h-38zM50 111v19"/><path d="M131 19h38v92h-38zM150 111v19"/><path d="M222 105v25M250 104v17h90v9M290 0v9h22v58M350 0v46M340 46h20"/><circle cx="312" cy="72" r="5"/></g>
+     <g transform="translate(-177 -25)"><path class="scroll" d="M464 46H412a44 44 0 1 0 44 44V78h8z"/><circle cx="412" cy="90" r="37" fill="#1f2326"/>
+     <g class="wheel"><g transform="rotate(0 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><g transform="rotate(45 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><g transform="rotate(90 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><g transform="rotate(135 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><g transform="rotate(180 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><g transform="rotate(225 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><g transform="rotate(270 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><g transform="rotate(315 412 90)"><path d="M410.0 84.0L409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2L429.3 60.4L436.6 66.0L431.7 65.6L427.3 66.2L422.6 68.2L419.0 71.0L416.6 74.4L414.8 79.1L414.0 84.0z"/><path class="lit" d="M409.9 78.9L410.7 73.8L412.5 69.7L415.6 66.0L420.0 62.9L424.3 61.2"/></g><circle cx="412" cy="90" r="8"/></g></g>
+    </svg>
+    <div class="tags"><button type="button" data-k="clg"><span>Cooling valve</span><b>100 %</b></button><button type="button" data-k="htg"><span>Heating valve</span><b>0 %</b></button><button type="button" data-k="spd"><span>Fan speed</span><b>65 %</b></button><button type="button" data-k="sts"><span>Fan status</span><b>Running</b></button></div>
+    <button type="button" class="play" id="play" aria-label="Play motion">Play</button>
+   </div>
+   <div class="ask"><span id="n"></span><h2 id="q" tabindex="-1"></h2></div>
+  </div>
+  <div class="say"><div id="say" aria-live="polite"></div><div class="yn" id="yn" role="group" aria-labelledby="q" hidden><button type="button" data-y="1">Yes</button><button type="button" data-y="0">Can’t tell yet</button></div><button type="button" id="go" hidden></button></div>
+  <p class="note">“in.” means inches of water column. Simplified for teaching: real graphics vary.</p>
+ </div>
+ <div class="next"><a href="../points-101/">Lesson 2</a><a href="https://www.youtube.com/@strategyhvac">Watch on YouTube</a></div>
+ <footer>Training only. Always follow site procedures and lockout/tagout. Made-up data, not a real site.</footer>
+</main>
+<script>
+{
+ // k is the number to tap (data-k); a step without k uses the Yes / Can't tell buttons
+ const steps=[
+  {q:'Tap the air temperature you want.',k:'tsp',h:'setpoint',d:'The target is 55.0 °F. It has no line to the equipment, because a person or the program sets it.'},
+  {q:'Tap the air temperature you have now.',k:'sat',h:'actual',d:'The air is 61.5 °F. Follow the line: it ends at a sensor in the duct.'},
+  {q:'Tap what the cooling valve is being told to do.',k:'clg',h:'command',d:'The controller is asking for 100 %, fully open. Asking is not the same as moving.'},
+  {q:'Tap the proof that the fan is running.',k:'sts',h:'status',d:'Status comes back from the fan, so it is an actual too. Fan speed, 65 %, is only a command.'},
+  {q:'One actual is missing its setpoint. Tap that actual.',k:'sat',h:'61.5 °F',d:'The air is 6.5 °F too warm. Duct static is fine: 1.50 wanted, 1.50 measured.'},
+  {q:'Cooling says 100 %, but the air is too warm. Is the valve open?',h:'can’t tell yet',d:'100 % is only the command, and so is the blue coil. Go look: did the valve move, and is cold water flowing?'}];
+ const what={tsp:'the air temperature setpoint. It is a target',psp:'the static setpoint. It is a target for duct pressure',sat:'the supply air temperature. It is an actual, from a sensor',dsp:'the duct static. It is an actual, from a pressure sensor',clg:'the cooling valve command. It is what the controller asks for',htg:'the heating valve command. It is what the controller asks for',spd:'the fan speed command. It is what the controller asks for',sts:'the fan status. It is an actual, reported back from the fan'};
+ const $=id=>document.getElementById(id),tags=[...document.querySelectorAll('.tags button')];
+ let i,score,missed,done;
+ const say=(head,cls,text)=>{$('say').replaceChildren(Object.assign(document.createElement('b'),{textContent:head,className:cls}),Object.assign(document.createElement('p'),{textContent:text}))};
+ const lock=on=>tags.forEach(b=>on?b.setAttribute('aria-disabled','true'):b.removeAttribute('aria-disabled'));
+ const show=()=>{
+  const s=steps[i];missed=done=false;
+  $('n').textContent=`Question ${i+1} of ${steps.length}`;$('q').textContent=s.q;
+  tags.forEach(b=>b.className='');lock(!s.k);$('yn').hidden=!!s.k;$('go').hidden=true;
+  s.k?say('Tap a number on the graphic','','A line shows which equipment a number belongs to.'):say('What does the graphic prove?','','Think about what 100 % really is.');
+ };
+ const right=()=>{
+  const s=steps[i];done=true;if(!missed)score++;lock(true);$('yn').hidden=true;
+  say(`Correct: ${s.h}`,'good',s.d);
+  $('go').textContent=i<steps.length-1?'Next question':'See my score';$('go').hidden=false;$('go').focus({preventScroll:true});
+ };
+ tags.forEach(b=>b.addEventListener('click',()=>{
+  const k=b.dataset.k;
+  if(done||!steps[i]?.k)return;
+  if(k===steps[i].k){b.className='yes';right()}
+  else{missed=true;b.className='no';say('Not that one','bad',`That is ${what[k]}. Try again.`)}
+ }));
+ $('yn').addEventListener('click',e=>{
+  const y=e.target.dataset.y;if(!y)return;
+  if(y==='0')right();else{missed=true;say('Not proven','bad','The graphic shows what the valve was told. Nothing here reports where it really is. Try again.')}
+ });
+ $('play').addEventListener('click',()=>{const t=document.querySelector('.ahu').classList.toggle('move')?'Stop':'Play';$('play').textContent=t;$('play').setAttribute('aria-label',t+' motion')});
+ $('go').addEventListener('click',()=>{
+  if(i<steps.length-1){i++;show();$('q').focus({preventScroll:true})}
+  else if(i===steps.length-1){i++;say(`You got ${score} of ${steps.length} on the first try`,score>4?'good':'','Setpoint is what you want. Actual is what you have. Command is what the controller asks for. When they don’t agree, go look at the equipment.');$('go').textContent='Start over'}
+  else{start();$('q').focus({preventScroll:true})}
+ });
+ const start=()=>{i=score=0;show()};
+ start();
+}
+</script>
+</body>
+</html>
