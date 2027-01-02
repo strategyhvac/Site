@@ -101,7 +101,7 @@
   $('n').textContent=`Question ${i+1} of ${steps.length}`;$('q').textContent=s.q;
   lock(!!s.c);$('pick').hidden=!s.c;$('go').hidden=true;
   if(s.c)picks.forEach((b,x)=>b.textContent=s.c[x]);
-  s.c?say('Tap one of these two buttons','','Check the boxes above first.'):say('Tap one of the five boxes above','','On the schedule bar, green is occupied time (run for people). The mark is the time on the controller clock.');
+  say(s.c?'Tap one of these two buttons':'Tap one of the five boxes above','','');
  };
  const right=()=>{
   const s=steps[i];done=true;if(!missed)score++;lock(true);$('pick').hidden=true;
